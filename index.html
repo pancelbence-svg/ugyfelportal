@@ -1988,6 +1988,99 @@ button.sth:hover{border-color:var(--teal)}
 .stc-h .linkbtn{margin-left:auto}
 @media (max-width:1100px){ .dtiles{grid-template-columns:repeat(4,1fr)} }
 @media (max-width:760px){ .dtiles{grid-template-columns:repeat(2,1fr)} .cover2.mini .cvwho{min-width:0} }
+
+/* ===== v30: neumorf belépő ===== */
+.auth.neo-bg{--neo:#E8EEEF;--neo-d:rgba(150,170,175,.55);--neo-l:rgba(255,255,255,.95);--neo-in:#E3EAEB;background:var(--neo);perspective:1400px;overflow-x:hidden}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .auth.neo-bg{--neo:#1D2426;--neo-d:rgba(0,0,0,.55);--neo-l:rgba(255,255,255,.045);--neo-in:#1A2022} }
+.auth.neo-bg .bub{position:fixed;border-radius:50%;background:var(--neo);box-shadow:14px 14px 30px var(--neo-d),-14px -14px 30px var(--neo-l);pointer-events:none;z-index:0}
+.bub.b1{width:210px;height:210px;left:6%;top:12%}
+.bub.b2{width:70px;height:70px;right:24%;top:20%}
+.bub.b3{width:150px;height:150px;right:8%;bottom:14%}
+.bub.b4{width:46px;height:46px;left:22%;bottom:18%}
+.auth.neo-bg > *:not(.bub){position:relative;z-index:1}
+.auth-brand.top{margin:auto 0 18px}
+.auth.neo-bg .auth-card.neo{margin:0;background:var(--neo);border:0;border-radius:32px;padding:30px 28px 26px;box-shadow:16px 16px 36px var(--neo-d),-16px -16px 36px var(--neo-l);animation:neoflip .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes neoflip{from{opacity:0;transform:rotateY(-70deg) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ .auth.neo-bg .auth-card.neo{animation:none} }
+.neo-ic{width:74px;height:74px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:var(--neo);color:#2E9EA3;box-shadow:8px 8px 18px var(--neo-d),-8px -8px 18px var(--neo-l)}
+.neo-ic svg{width:30px;height:30px;stroke-width:2}
+.auth.neo-bg h1{font-size:25px}
+.auth.neo-bg .field label{color:var(--ink-2);font-weight:600;font-size:12px;margin-left:4px}
+.auth.neo-bg .auth-form .field input{background:var(--neo-in);border:1px solid rgba(46,158,163,.14);border-radius:16px;padding:14px 16px;box-shadow:inset 5px 5px 11px var(--neo-d),inset -5px -5px 11px var(--neo-l);color:var(--ink);transition:box-shadow .2s,border-color .2s}
+.auth.neo-bg .auth-form .field input:focus{outline:none;border-color:#2E9EA3;box-shadow:inset 3px 3px 8px var(--neo-d),inset -3px -3px 8px var(--neo-l),0 0 0 3px rgba(80,195,200,.22)}
+.auth.neo-bg .auth-form .field input::placeholder{color:var(--ink-3)}
+.auth.neo-bg .pweye{color:var(--ink-3)}
+.auth.neo-bg .auth-go{border:0 !important;background:linear-gradient(135deg,#50C3C8,#2E9EA3) !important;color:#fff !important;font-weight:700 !important;letter-spacing:.3px;border-radius:18px !important;box-shadow:8px 8px 18px var(--neo-d),-6px -6px 14px var(--neo-l),inset 0 1px 0 rgba(255,255,255,.25) !important;transition:transform .15s,box-shadow .15s}
+.auth.neo-bg .auth-go:hover{transform:translateY(-1px)}
+.auth.neo-bg .auth-go:active{transform:translateY(1px);box-shadow:inset 4px 4px 10px rgba(0,0,0,.18) !important}
+.auth.neo-bg .auth-chk input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:7px;background:var(--neo-in);box-shadow:inset 3px 3px 6px var(--neo-d),inset -3px -3px 6px var(--neo-l);display:grid;place-items:center;margin:0;flex:none;cursor:pointer}
+.auth.neo-bg .auth-chk input:checked{background:#2E9EA3;box-shadow:none}
+.auth.neo-bg .auth-chk input:checked::after{content:"";width:9px;height:5px;border-left:2.4px solid #fff;border-bottom:2.4px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.auth-swap{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;font-size:12.5px;color:var(--ink-2);text-align:right}
+.auth-swap em{display:block;font-style:normal;font-size:11px;color:var(--ink-3)}
+.neo-round{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--neo,var(--surface));color:#2E9EA3;display:grid;place-items:center;box-shadow:6px 6px 14px var(--neo-d,rgba(0,0,0,.15)),-6px -6px 14px var(--neo-l,#fff);transition:transform .15s,box-shadow .15s}
+.neo-round svg{width:20px;height:20px;stroke-width:2.2}
+.neo-round:hover{transform:translateY(-1px)}
+.neo-round:active{box-shadow:inset 4px 4px 9px var(--neo-d),inset -4px -4px 9px var(--neo-l)}
+.auth.neo-bg .pwrules li{background:var(--neo);box-shadow:3px 3px 7px var(--neo-d),-3px -3px 7px var(--neo-l)}
+.auth.neo-bg .pwrules li.ok{background:var(--ok-soft)}
+.auth.neo-bg .auth-proto .seg{background:var(--neo);box-shadow:inset 3px 3px 7px var(--neo-d),inset -3px -3px 7px var(--neo-l);border:0}
+.auth.neo-bg .codein{letter-spacing:12px}
+@media (max-width:760px){
+  .bub.b1{width:150px;height:150px;left:-40px;top:6%}
+  .bub.b2{right:8%;top:4%;width:50px;height:50px}
+  .bub.b3{width:110px;height:110px;right:-30px;bottom:8%}
+  .bub.b4{display:none}
+  .auth-brand.top{margin:6px 0 14px}
+  .auth.neo-bg .auth-card.neo{padding:24px 20px 22px;border-radius:28px;box-shadow:10px 10px 24px var(--neo-d),-10px -10px 24px var(--neo-l)}
+  .neo-ic{width:64px;height:64px}
+}
+
+/* ===== v31: neumorf kódkérő ===== */
+.auth.neo-bg .auth-card.neo-wide{max-width:900px;display:grid;grid-template-columns:1fr 1.05fr;gap:34px;padding:22px 34px 22px 22px;align-items:center;text-align:left}
+.lockpane{position:relative;align-self:stretch;min-height:380px;border-radius:26px;background:var(--neo);box-shadow:inset 8px 8px 18px var(--neo-d),inset -8px -8px 18px var(--neo-l);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.rings i{position:absolute;border-radius:50%;border:1px solid rgba(46,158,163,.13)}
+.rings i:nth-child(1){width:180px;height:180px}.rings i:nth-child(2){width:250px;height:250px}.rings i:nth-child(3){width:320px;height:320px;border-color:rgba(46,158,163,.08)}
+.lock3d{position:relative;width:132px;height:160px;margin-top:-10px;animation:lockfloat 5s ease-in-out infinite}
+@keyframes lockfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){ .lock3d{animation:none} }
+.shackle{position:absolute;left:28px;top:0;width:76px;height:84px;border:15px solid #CFD8DA;border-bottom:0;border-radius:42px 42px 0 0;background:transparent;box-shadow:inset 4px 4px 8px rgba(255,255,255,.7),inset -3px 0 6px rgba(120,140,145,.35)}
+.lbody{position:absolute;left:0;bottom:0;width:132px;height:104px;border-radius:26px;background:linear-gradient(145deg,#FFFFFF,#E3EAEC);box-shadow:14px 16px 28px var(--neo-d),-8px -8px 18px var(--neo-l),inset 2px 2px 3px rgba(255,255,255,.9),inset -3px -4px 8px rgba(120,140,145,.18);display:grid;place-items:center}
+.kh{width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#E6ECEE,#FFFFFF);box-shadow:inset 3px 3px 6px rgba(120,140,145,.35),inset -3px -3px 6px #fff;display:grid;place-items:center}
+.kh::after{content:"";width:9px;height:15px;border-radius:5px 5px 3px 3px;background:#2D3436}
+.ldot{position:absolute;right:16px;top:14px;width:7px;height:7px;border-radius:50%;background:#2E9EA3;box-shadow:0 0 8px rgba(46,158,163,.8)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .shackle{border-color:#59666A;box-shadow:inset 3px 3px 6px rgba(255,255,255,.12)} :root:not([data-theme="light"]) .lbody{background:linear-gradient(145deg,#3A4548,#262E30);box-shadow:12px 14px 26px rgba(0,0,0,.55),-6px -6px 14px rgba(255,255,255,.04),inset 1px 1px 2px rgba(255,255,255,.08)} :root:not([data-theme="light"]) .kh{background:linear-gradient(145deg,#1F2628,#333D40);box-shadow:inset 3px 3px 6px rgba(0,0,0,.5)} :root:not([data-theme="light"]) .kh::after{background:#9FB0B3} }
+.lp-foot{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-3)}
+.lp-foot em{font-style:normal;letter-spacing:0;text-transform:none;font-size:11px;display:flex;align-items:center;gap:6px}
+.lp-foot em i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.codepane{display:flex;flex-direction:column;gap:12px;padding:10px 0}
+.kicker{font-size:10.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#2E9EA3}
+.codepane h1{text-align:left !important;font-size:32px !important;line-height:1.12;letter-spacing:-.8px;margin:0}
+.codepane .auth-sub{text-align:left}
+.otp{display:flex;gap:10px;margin:6px 0 4px}
+.otp-d{width:52px;height:60px;border-radius:16px;border:1px solid rgba(46,158,163,.14);background:var(--neo-in);box-shadow:inset 5px 5px 10px var(--neo-d),inset -5px -5px 10px var(--neo-l);text-align:center;font:700 22px/1 var(--font);color:var(--ink);padding:0;outline:none;transition:box-shadow .15s,border-color .15s,color .15s}
+.otp-d:focus{border-color:#2E9EA3;box-shadow:inset 3px 3px 7px var(--neo-d),inset -3px -3px 7px var(--neo-l),0 0 0 3px rgba(80,195,200,.22)}
+.otp-d.on{color:#24878C;background:var(--neo);box-shadow:5px 5px 11px var(--neo-d),-5px -5px 11px var(--neo-l);border-color:transparent}
+.codepane .auth-go{margin-top:6px}
+.cp-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-3)}
+.cp-foot b{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cp-foot b.late{color:var(--warn)}
+.cp-foot .linkbtn{font-size:12px;letter-spacing:.5px}
+.codepane .auth-links{justify-content:flex-start}
+.linkbtn.subtle{color:var(--ink-3);font-weight:500}
+.codepane .auth-proto{text-align:left;align-items:flex-start}
+@media (max-width:860px){
+  .auth.neo-bg .auth-card.neo-wide{grid-template-columns:1fr;gap:18px;padding:16px 18px 22px;max-width:440px}
+  .lockpane{min-height:200px}
+  .rings i:nth-child(1){width:120px;height:120px}.rings i:nth-child(2){width:170px;height:170px}.rings i:nth-child(3){width:220px;height:220px}
+  .lock3d{transform:scale(.68);margin:-30px 0 -26px;animation:none}
+  .lp-foot{bottom:12px;left:16px;right:16px}
+  .codepane{padding:0}
+  .codepane h1{font-size:26px !important}
+  .otp{gap:7px;justify-content:space-between}
+  .otp-d{width:calc((100% - 35px)/6);height:54px;font-size:20px;border-radius:14px}
+}
 </style>
 </head>
 <body>
@@ -2091,6 +2184,7 @@ const I = {
   search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>',
   chev:'<path d="m6 9 6 6 6-6"/>',
   chart:'<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6.5" rx="1"/><rect x="10.5" y="6.5" width="3" height="11" rx="1"/><rect x="15.5" y="13.5" width="3" height="4" rx="1"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3"/>',
   bank:'<path d="M3.5 9.5 12 4.5l8.5 5"/><path d="M5.5 10v7.5M9.5 10v7.5M14.5 10v7.5M18.5 10v7.5M3.5 20h17"/>',
   arrL:'<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
   arrR:'<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
@@ -4085,32 +4179,46 @@ const FINE=[
   ['Kivel állsz kapcsolatban?','Páncél Bence György függő biztosításközvetítő (MNB nyilvántartási szám: 114061808346), valamint a Prosoul Kft. (MNB nyilvántartási szám: 221031700095). Felügyeleti szervünk a Magyar Nemzeti Bank. Más biztosítóknál lévő szerződéseidet ezen a felületen csak nyilvántartjuk a kérésedre; ez nem jelenti azt, hogy azokat én közvetítettem vagy kezelem.'],
   ['Az adataid és a jogaid','Az adataidat bizalmasan kezelem, a biztosítási titokra vonatkozó szabályok szerint, és harmadik félnek nem adom át. Bármikor kérheted az adataid másolatát, helyesbítését vagy törlését, és visszavonhatod a hozzájárulásaidat: elég egy üzenet vagy e-mail, a fiók törlését pedig a Profilom oldal alján is kérheted. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH) fordulhatsz. A részleteket az Adatkezelési tájékoztató tartalmazza.']
 ];
-function authShell(inner){ return `<div class="auth"><div class="auth-card">${LOGO?`<div class="auth-brand">${brandHTML()}</div>`:''}${inner}</div><div class="auth-foot">${esc(S.advisor.legal||'')}</div></div>`; }
+function authShell(inner,ic='lock'){ return `<div class="auth neo-bg"><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i><div class="auth-brand top">${brandHTML()}</div><div class="auth-card neo"><div class="neo-ic">${svg(ic)}</div>${inner}</div><div class="auth-foot">${esc(S.advisor.legal||'')}</div></div>`; }
 function authHTML(){
   const hh=HH('h1'), em=AUTHMAIL||S.auth.email||'';
-  if(AUTHV==='code') return authShell(`<div class="auth-ic">🔐</div><h1>Egy gyors ellenőrzés</h1><p class="auth-sub">Küldtünk egy 6 jegyű kódot ide: <b>${esc(maskMail(em))}</b>. A kód 10 percig érvényes.</p>
-    <form class="auth-form" data-authform="code"><div class="field"><label>Biztonsági kód</label><input id="au-code" class="codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" required></div>
-    <button class="btn primary auth-go" type="submit">Belépés</button></form>
-    <div class="auth-links"><button class="linkbtn" data-auth="resend">Új kódot kérek</button><button class="linkbtn" data-auth="login">Vissza</button></div>
-    <p class="auth-hint">Ha az elmúlt 10 percben léptél ki ezen az eszközön, nem kérünk kódot.</p><p class="auth-proto">Prototípus: bármilyen 6 számjegy jó.</p>`);
-  if(AUTHV==='forgot') return authShell(`<div class="auth-ic">🗝️</div><h1>Elfelejtett jelszó</h1><p class="auth-sub">Semmi gond, ez mindenkivel megesik. Add meg az e-mail címed, és küldünk egy linket, amellyel új jelszót állíthatsz be.</p>
+  if(AUTHV==='code') return `<div class="auth neo-bg"><i class="bub b1"></i><i class="bub b3"></i><div class="auth-brand top">${brandHTML()}</div>
+    <div class="auth-card neo neo-wide">
+      <div class="lockpane"><div class="rings"><i></i><i></i><i></i></div>
+        <div class="lock3d"><span class="shackle"></span><span class="lbody"><span class="kh"></span><i class="ldot"></i></span></div>
+        <div class="lp-foot"><span>Védett belépés</span><em><i></i>Kód elküldve</em></div></div>
+      <div class="codepane">
+        <span class="kicker">Biztonsági ellenőrzés</span>
+        <h1>Erősítsd meg,<br>hogy te vagy</h1>
+        <p class="auth-sub">Küldtünk egy 6 jegyű kódot ide: <b>${esc(maskMail(em))}</b>. Írd be, és már bent is vagy.</p>
+        <form class="auth-form" data-authform="code">
+          <div class="otp" id="otp">${[0,1,2,3,4,5].map(i=>`<input class="otp-d" inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" maxlength="1" aria-label="${i+1}. számjegy">`).join('')}</div>
+          <input type="hidden" id="au-code">
+          <button class="btn primary auth-go" type="submit">Belépés</button>
+        </form>
+        <div class="cp-foot"><span>A kód lejár: <b id="otp-t">10:00</b></span><button class="linkbtn" data-auth="resend">Új kódot kérek</button></div>
+        <div class="auth-links"><button class="linkbtn subtle" data-auth="login">Vissza a belépéshez</button></div>
+        <p class="auth-proto">Ha az elmúlt 10 percben léptél ki ezen az eszközön, nem kérünk kódot. Prototípus: bármilyen 6 számjegy jó.</p>
+      </div>
+    </div><div class="auth-foot">${esc(S.advisor.legal||'')}</div></div>`;
+  if(AUTHV==='forgot') return authShell(`<h1>Elfelejtett jelszó</h1><p class="auth-sub">Semmi gond, ez mindenkivel megesik. Add meg az e-mail címed, és küldünk egy linket, amellyel új jelszót állíthatsz be.</p>
     <form class="auth-form" data-authform="forgot"><div class="field"><label>E-mail cím</label><input id="au-mail" type="email" autocomplete="username" value="${esc(em)}" placeholder="pelda@email.hu" required></div>
-    <button class="btn primary auth-go" type="submit">Link küldése</button></form><div class="auth-links"><button class="linkbtn" data-auth="login">Vissza a belépéshez</button></div>`);
-  if(AUTHV==='sent') return authShell(`<div class="auth-ic">📬</div><h1>Nézd meg a postafiókod</h1><p class="auth-sub">Ha a(z) <b>${esc(em)}</b> címmel van fiókod, pár percen belül megérkezik a jelszó-visszaállító link. A link 1 óráig érvényes.</p>
-    <button class="btn primary auth-go" data-auth="login">Vissza a belépéshez</button><p class="auth-hint">Nem jött meg? Nézd meg a Spam vagy Promóciók mappát is, vagy írj Bencének.</p>`);
-  if(AUTHV==='setpw') return authShell(`<div class="auth-ic">🎉</div><h1>Üdv a portálon!</h1><p class="auth-sub">${esc(S.advisor.name)} meghívott az ügyfélportáljára. Állítsd be a jelszavad, és már bent is vagy.</p>
+    <button class="btn primary auth-go" type="submit">Link küldése</button></form><div class="auth-links"><button class="linkbtn" data-auth="login">Vissza a belépéshez</button></div>`,'mail');
+  if(AUTHV==='sent') return authShell(`<h1>Nézd meg a postafiókod</h1><p class="auth-sub">Ha a(z) <b>${esc(em)}</b> címmel van fiókod, pár percen belül megérkezik a jelszó-visszaállító link. A link 1 óráig érvényes.</p>
+    <button class="btn primary auth-go" data-auth="login">Vissza a belépéshez</button><p class="auth-hint">Nem jött meg? Nézd meg a Spam vagy Promóciók mappát is, vagy írj Bencének.</p>`,'send');
+  if(AUTHV==='setpw') return authShell(`<h1>Üdv a portálon! 🎉</h1><p class="auth-sub">${esc(S.advisor.name)} meghívott az ügyfélportáljára. Állítsd be a jelszavad, és már bent is vagy.</p>
     <form class="auth-form" data-authform="setpw"><div class="field"><label>E-mail cím</label><input id="au-mail" type="email" autocomplete="username" value="${esc(hh?hh.email:'')}" required></div>
     <div class="field"><label>Új jelszó</label><div class="pwbox"><input id="au-pw" type="password" autocomplete="new-password" required><button type="button" class="pweye" data-auth="eye" aria-label="Jelszó mutatása">${svg('eye')}</button></div></div>
     <ul class="pwrules" id="au-rules"><li data-r="len">Legalább 8 karakter</li><li data-r="num">Legalább egy szám</li><li data-r="up">Legalább egy nagybetű</li></ul>
     <div class="field"><label>Jelszó még egyszer</label><input id="au-pw2" type="password" autocomplete="new-password" required></div>
-    <button class="btn primary auth-go" type="submit">Jelszó mentése és tovább</button></form><div class="auth-links"><button class="linkbtn" data-auth="login">Már van jelszavam</button></div>`);
+    <button class="btn primary auth-go" type="submit">Jelszó mentése és tovább</button></form><div class="auth-swap"><span>Már van jelszavad?</span><button type="button" class="neo-round" data-auth="login" aria-label="Vissza a belépéshez">${svg('arrL')}</button></div>`,'user');
   return authShell(`<h1>Szia! Jó újra látni 👋</h1><p class="auth-sub">Lépj be, és minden szerződésed egy helyen vár.</p>
     <form class="auth-form" data-authform="login"><div class="field"><label>E-mail cím</label><input id="au-mail" type="email" autocomplete="username" value="${esc(em)}" placeholder="pelda@email.hu" required></div>
     <div class="field"><label>Jelszó</label><div class="pwbox"><input id="au-pw" type="password" autocomplete="current-password" required><button type="button" class="pweye" data-auth="eye" aria-label="Jelszó mutatása">${svg('eye')}</button></div></div>
     <label class="auth-chk"><input type="checkbox" id="au-rem" ${S.auth.remember!==false?'checked':''}><span>Maradjak bejelentkezve ezen az eszközön</span></label>
     <button class="btn primary auth-go" type="submit">Belépés</button></form>
     <div class="auth-links"><button class="linkbtn" data-auth="forgot">Elfelejtetted a jelszavad?</button></div>
-    <div class="auth-first"><b>Első alkalommal jársz itt?</b><span>A belépéshez szükséges meghívót Bencétől kapod e-mailben.</span><button class="linkbtn" data-auth="setpw">Meghívó megnyitása (minta)</button></div>
+    <div class="auth-swap"><span>Első alkalommal jársz itt?<em>A meghívót Bencétől kapod e-mailben.</em></span><button type="button" class="neo-round" data-auth="setpw" aria-label="Első belépés meghívóval">${svg('plus')}</button></div>
     <div class="auth-proto">Prototípus: bármilyen e-mail címmel és jelszóval beléphetsz.<div class="seg"><button class="${S.role==='client'?'on':''}" data-role="client">Ügyfél</button><button class="${S.role==='advisor'?'on':''}" data-role="advisor">Tanácsadó</button></div></div>`);
 }
 function fineHTML(open){ return `<div class="fine">${FINE.map(([t,d],i)=>`<details ${open&&i===0?'open':''}><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join('')}</div>`; }
@@ -4141,6 +4249,7 @@ function renderAuth(){
   const key=(needLogin?'a:'+AUTHV:'consent')+':'+S.role;
   if(root.dataset.k===key&&root.firstChild) return;
   root.dataset.k=key; root.innerHTML=needLogin?authHTML():consentHTML();
+  if(needLogin&&AUTHV==='code'){ otpStart(); setTimeout(()=>{ const f=root.querySelector('.otp-d'); if(f) f.focus(); },60); }
   const f=root.querySelector('input:not([type=checkbox])'); if(f&&innerWidth>760) setTimeout(()=>f.focus(),30);
   root.scrollTop=0;
 }
@@ -4166,6 +4275,16 @@ function privacyCard(hh,isC){
     <div class="priv-acts"><button class="btn ghost" data-act="read-fine">${svg('doc')}Nyilatkozat és apróbetű</button>${isC?`<button class="btn ghost" data-act="export">${svg('download')}Adataim letöltése</button><button class="btn ghost" data-act="del-req">${svg('trash')}Fiókom törlését kérem</button><button class="btn ghost" data-act="logout">${svg('arrL')}Kijelentkezés</button>`:''}</div>
     <div class="priv-note">Verzió: ${c?esc(c.v):CONSENT_V}. ${isC?'A visszavonás ugyanolyan egyszerű, mint a megadás: egy kattintás.':'Az ügyfél elfogadását és minden változtatását a rendszer naplózza, és üzenetben jelzi neked.'}</div></section>`;
 }
+let OTP_T=null, OTP_END=0;
+function otpStart(){ OTP_END=Date.now()+10*60e3; clearInterval(OTP_T); const tick=()=>{ const el=document.getElementById('otp-t'); if(!el){ clearInterval(OTP_T); return; } const r=Math.max(0,OTP_END-Date.now()), m=Math.floor(r/60e3), sec=Math.floor(r%60e3/1000); el.textContent=`${m}:${String(sec).padStart(2,'0')}`; el.classList.toggle('late',r<60e3); }; tick(); OTP_T=setInterval(tick,1000); }
+function otpSync(){ const v=[...document.querySelectorAll('.otp-d')].map(i=>i.value).join(''); const h=document.getElementById('au-code'); if(h) h.value=v; document.querySelectorAll('.otp-d').forEach(i=>i.classList.toggle('on',!!i.value)); return v; }
+document.addEventListener('input',e=>{ if(!e.target.classList||!e.target.classList.contains('otp-d')) return; const ins=[...document.querySelectorAll('.otp-d')], i=ins.indexOf(e.target); const d=e.target.value.replace(/\D/g,'');
+  if(d.length>1){ d.split('').slice(0,6-i).forEach((c,k)=>ins[i+k].value=c); const n=Math.min(5,i+d.length); ins[n].focus(); } else { e.target.value=d; if(d&&i<5) ins[i+1].focus(); }
+  if(otpSync().length===6){ const f=document.querySelector('[data-authform=code]'); if(f) setTimeout(()=>f.requestSubmit(),120); } });
+document.addEventListener('keydown',e=>{ if(!e.target.classList||!e.target.classList.contains('otp-d')) return; const ins=[...document.querySelectorAll('.otp-d')], i=ins.indexOf(e.target);
+  if(e.key==='Backspace'&&!e.target.value&&i>0){ ins[i-1].value=''; ins[i-1].focus(); otpSync(); e.preventDefault(); }
+  if(e.key==='ArrowLeft'&&i>0) ins[i-1].focus(); if(e.key==='ArrowRight'&&i<5) ins[i+1].focus(); });
+document.addEventListener('paste',e=>{ if(!e.target.classList||!e.target.classList.contains('otp-d')) return; const t=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6); if(!t) return; e.preventDefault(); const ins=[...document.querySelectorAll('.otp-d')]; t.split('').forEach((c,k)=>{ if(ins[k]) ins[k].value=c; }); ins[Math.min(5,t.length-1)].focus(); if(otpSync().length===6){ const f=document.querySelector('[data-authform=code]'); if(f) setTimeout(()=>f.requestSubmit(),120); } });
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-authform]'); if(!f) return; e.preventDefault();
   const k=f.dataset.authform, v=id=>{const x=document.getElementById(id); return x?x.value.trim():'';};
@@ -4173,7 +4292,7 @@ document.addEventListener('submit',e=>{
     AUTHMAIL=m; S.auth.email=m; S.auth.remember=document.getElementById('au-rem').checked;
     const need=!S.auth.lastOut||Date.now()-S.auth.lastOut>10*60e3;
     if(need){ AUTHV='code'; renderAuth(); toast('📩','Elküldtük a kódot e-mailben.'); } else authDone(); return; }
-  if(k==='code'){ if(!/^\d{6}$/.test(v('au-code'))){ toast('🔢','A kód 6 számjegyből áll.'); return; } authDone(); return; }
+  if(k==='code'){ otpSync(); if(!/^\d{6}$/.test(v('au-code'))){ toast('🔢','A kód 6 számjegyből áll.'); return; } authDone(); return; }
   if(k==='forgot'){ const m=v('au-mail'); if(!/@/.test(m)){ toast('✍️','Add meg az e-mail címed.'); return; } AUTHMAIL=m; AUTHV='sent'; renderAuth(); return; }
   if(k==='setpw'){ const p=v('au-pw'); if(p.length<8||!/\d/.test(p)||!/[A-ZÁÉÍÓÖŐÚÜŰ]/.test(p)){ toast('🔐','A jelszó legyen legalább 8 karakter, benne szám és nagybetű.'); return; } if(p!==v('au-pw2')){ toast('🙃','A két jelszó nem egyezik.'); return; } S.auth.email=v('au-mail'); S.auth.lastOut=Date.now(); toast('✅','Jelszó elmentve.'); authDone(); return; }
   if(k==='consent'){ if(!document.getElementById('cs-terms').checked||!document.getElementById('cs-data').checked) return; acceptConsent(document.getElementById('cs-mkt').checked); }
@@ -4190,7 +4309,7 @@ document.addEventListener('click',e=>{
   const a=b.dataset.auth;
   if(a==='eye'){ const i=b.parentElement.querySelector('input'); i.type=i.type==='password'?'text':'password'; return; }
   if(a==='fine'){ const d=document.querySelector('.cons-fine'); if(d){ d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); } return; }
-  if(a==='resend'){ toast('📩','Új kódot küldtünk.'); return; }
+  if(a==='resend'){ document.querySelectorAll('.otp-d').forEach(i=>i.value=''); otpSync(); otpStart(); const f=document.querySelector('.otp-d'); if(f) f.focus(); toast('📩','Új kódot küldtünk.'); return; }
   const m=document.getElementById('au-mail'); if(m&&m.value) AUTHMAIL=m.value.trim();
   AUTHV=a; renderAuth();
 });
