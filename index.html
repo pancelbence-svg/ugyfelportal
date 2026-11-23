@@ -2093,6 +2093,25 @@ button.sth:hover{border-color:var(--teal)}
  :root:not([data-theme="light"]) .auth.neo-bg .auth-card.neo::before{background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.05),transparent 55%)}
  :root:not([data-theme="light"]) .lockpane{background:linear-gradient(160deg,#20282A,#1A2022);box-shadow:inset 6px 6px 14px rgba(0,0,0,.5),inset -6px -6px 14px rgba(255,255,255,.03)} }
 @media (max-width:760px){ .auth.neo-bg .auth-card.neo{box-shadow:0 1px 0 #fff inset,0 8px 0 -2px #DCE5E7,0 10px 0 -2px #CBD7DA,0 24px 44px -18px rgba(40,70,75,.35)} }
+
+/* ===== v33: nyilatkozat haladásjelző, gondozás ===== */
+.cprog{margin:4px 0 2px;padding:14px 16px;border-radius:18px;background:var(--surface-3);border:1px solid var(--line-2)}
+.cp-steps{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--ink-3)}
+.cp-steps span{display:inline-flex;align-items:center;gap:5px}
+.cp-steps span svg{width:13px;height:13px}
+.cp-steps .ok{color:#2E9EA3}
+.cp-steps .cur{color:var(--ink)}
+.cp-steps .cur.ok{color:var(--ok)}
+.cp-steps .cur.ok::before{content:"✓";font-weight:800}
+.cp-track{height:8px;border-radius:6px;background:var(--surface-2);margin:10px 0 8px;overflow:hidden;box-shadow:inset 1px 1px 3px rgba(0,0,0,.08)}
+.cp-track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#50C3C8,#2E9EA3);transition:width .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.cprog.done .cp-track i{background:linear-gradient(90deg,#3FB884,#2E9B6C)}
+.cp-msg{font-size:12.5px;color:var(--ink-2);text-align:center}
+.cprog.done .cp-msg{color:var(--ok);font-weight:700}
+.care-l{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.care-l li{font-size:12.5px;line-height:1.5}
+.cchk.extra{border-style:dashed;padding:11px 14px;font-size:12.5px}
+.cchk.extra em{display:inline;margin:0 0 0 4px}
 </style>
 </head>
 <body>
@@ -4188,6 +4207,7 @@ const FINE=[
   ['Mi ez a portál, és mi nem?','Ez a te saját pénzügyi nyilvántartásod: ide gyűjtheted a biztosításaidat és megtakarításaidat, bármelyik biztosítónál vagy banknál vannak. A portál nem kapcsolódik a biztosítókhoz és bankokhoz, magától nem frissül. Azt látod, amit te rögzítesz, vagy amit a kérésedre én rögzítek és frissítek. A szerződéseid hivatalos adatait mindig a biztosító dokumentumai (kötvény, feltételek, éves értesítő) tartalmazzák; eltérés esetén azok az irányadók.'],
   ['A „Díj rendezve” jelölés','Ezt a jelölést te magad kapcsolod be, emlékeztetőnek. Nem a biztosító adata, és nem jelenti azt, hogy a szerződésed díja valóban rendezve van. A tényleges díjrendezettséget a biztosító tudja igazolni.'],
   ['Kalkulátor, hozamok, számítások','A kalkulátor és a portálon látható hozam- és értékadatok tájékoztató jellegű illusztrációk, nem minősülnek ajánlatnak vagy ígéretnek. A befektetési egységekhez kötött (unit-linked) biztosításoknál nincs garantált hozam, az eszközalapok értéke csökkenhet is, egyes években a hozam negatív lehet. A múltbeli hozam nem jelzi előre a jövőbeli eredményt. A számítások feltételezett hozamokkal és egyszerűsítésekkel készülnek; a pontos költségeket (TKM), adózási szabályokat és feltételeket a biztosító hivatalos dokumentumai tartalmazzák. Konkrét ajánlatot csak a biztosító ajánlati dokumentációja alapján teszek.'],
+  ['Személyes gondozás: mikor kereslek meg?','A személyes gondozás a portál szolgáltatásának része: a nálam nyilvántartott szerződéseiddel kapcsolatban megkereshetlek, például évforduló előtt, felülvizsgálatkor, ha valami változik, vagy ha a védőhálódon hiányt látok. Ez nem reklám. Ha mégsem szeretnéd, elég egy üzenet, és nem kereslek. Új termékekről és ajánlatokról csak akkor írok, ha ehhez külön hozzájárultál, és ezt is bármikor visszavonhatod.'],
   ['Kivel állsz kapcsolatban?','Páncél Bence György függő biztosításközvetítő (MNB nyilvántartási szám: 114061808346), valamint a Prosoul Kft. (MNB nyilvántartási szám: 221031700095). Felügyeleti szervünk a Magyar Nemzeti Bank. Más biztosítóknál lévő szerződéseidet ezen a felületen csak nyilvántartjuk a kérésedre; ez nem jelenti azt, hogy azokat én közvetítettem vagy kezelem.'],
   ['Az adataid és a jogaid','Az adataidat bizalmasan kezelem, a biztosítási titokra vonatkozó szabályok szerint, és harmadik félnek nem adom át. Bármikor kérheted az adataid másolatát, helyesbítését vagy törlését, és visszavonhatod a hozzájárulásaidat: elég egy üzenet vagy e-mail, a fiók törlését pedig a Profilom oldal alján is kérheted. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH) fordulhatsz. A részleteket az Adatkezelési tájékoztató tartalmazza.']
 ];
@@ -4242,11 +4262,12 @@ function consentHTML(){
     <div class="cons-what"><div class="cw">${svg('wallet')}<div><b>A te saját pénzügyi tárcád</b><span>Minden biztosításod és megtakarításod egy helyen, bármelyik biztosítónál vagy banknál vannak. Nem kell tíz helyre belépned.</span></div></div>
       <div class="cw">${svg('pen')}<div><b>Te töltöd fel, én segítek</b><span>A portál magától nem frissül a biztosítóktól. Azt látod, amit te rögzítesz, vagy amit kérésedre én viszek fel és frissítek.</span></div></div>
       <div class="cw">${svg('shield')}<div><b>Bizalmasan kezelem</b><span>Az adataidat rajtad és rajtam kívül senki nem látja, és nem adom tovább. Ha egyszer nem kérnéd, a fiókod törlését bármikor kérheted.</span></div></div></div>
+    <div class="cprog" id="cprog"><div class="cp-steps"><span class="ok">${svg('check','stroke-width="3"')}Belépés</span><span class="ok">${svg('check','stroke-width="3"')}Ellenőrzés</span><span class="cur" id="cp-last">Nyilatkozat</span></div><div class="cp-track"><i id="cp-fill" style="width:66%"></i></div><div class="cp-msg" id="cp-msg">Már csak két pipa, és kész vagy.</div></div>
     <form class="cons-form" data-authform="consent">
-      <label class="cchk must"><input type="checkbox" id="cs-terms"><span><b>Elolvastam és elfogadom</b> a Felhasználási feltételeket és az Adatkezelési tájékoztatót. <button type="button" class="linkbtn" data-auth="fine">Elolvasom</button><em>Kötelező</em></span></label>
-      <label class="cchk must"><input type="checkbox" id="cs-data"><span><b>Hozzájárulok</b>, hogy Páncél Bence a portálon általam megadott adataimat (személyes adatok, szerződések, dokumentumok) lássa és bizalmasan kezelje, továbbá kérésemre, illetve a nála lévő szerződéseim alapján ide feltöltse és frissítse. <em>Kötelező, enélkül a portál nem tud működni</em></span></label>
-      <div class="cons-sep">Nem kötelező, de nekem sokat segít</div>
-      <label class="cchk"><input type="checkbox" id="cs-mkt"><span><b>Megkereshetsz</b> telefonon, e-mailben vagy itt a portálon, és küldhetsz nekem személyre szabott ajánlatot. <em>Ha nem jelölöd be, a portált ugyanúgy használhatod. Ha meggondolod magad, elég egy üzenet.</em></span></label>
+      <label class="cchk must"><input type="checkbox" id="cs-terms"><span><b>Elolvastam és elfogadom</b> a Felhasználási feltételeket és az Adatkezelési tájékoztatót. <button type="button" class="linkbtn" data-auth="fine">Elolvasom</button></span></label>
+      <label class="cchk must care"><input type="checkbox" id="cs-data"><span><b>Kérem Bence személyes gondozását.</b> Ez azt jelenti, hogy:
+        <ul class="care-l"><li>látja és bizalmasan kezeli az itt megadott adataimat és szerződéseimet,</li><li>kérésemre, illetve a nála lévő szerződéseim alapján feltölti és frissíti őket,</li><li>a szerződéseimmel kapcsolatban megkereshet telefonon, e-mailben vagy itt: évforduló előtt, felülvizsgálatkor, ha valami változik, vagy ha a védőhálómon hiányt lát.</li></ul></span></label>
+      <label class="cchk extra"><input type="checkbox" id="cs-mkt"><span><b>Extra:</b> szólj, ha új, nekem való lehetőséget látsz, például egy kedvezőbb ajánlatot vagy új terméket. <em>Nem kötelező.</em></span></label>
       <details class="cons-fine" ${CONSENT_OPEN?'open':''}><summary>${svg('doc')}Apróbetű, röviden és érthetően</summary>${fineHTML(true)}</details>
       <button class="btn primary auth-go" type="submit" id="cs-ok" disabled>Elfogadom, kezdjük! 🎉</button>
       <div class="auth-links"><button type="button" class="linkbtn" data-act="logout">Most inkább kilépek</button></div>
@@ -4269,7 +4290,7 @@ function authDone(){ S.auth.in=true; AUTHV='login'; save(); document.getElementB
 function acceptConsent(mkt){
   const hh=curHH(), now=Date.now();
   hh.consent={v:CONSENT_V,at:now,marketing:mkt?1:0};
-  (S.messages[hh.id] ||= []).push({from:'client',sys:1,ts:now,text:`✅ ${hh.name} elfogadta a nyilatkozatot (v${CONSENT_V}), ${huDate(now)} ${timeHM(now)}. Megkeresés és ajánlat: ${mkt?'hozzájárult':'nem járult hozzá'}.`});
+  (S.messages[hh.id] ||= []).push({from:'client',sys:1,ts:now,text:`✅ ${hh.name} elfogadta a nyilatkozatot és a személyes gondozást (v${CONSENT_V}), ${huDate(now)} ${timeHM(now)}. Új ajánlatok: ${mkt?'kéri':'nem kérte'}.`});
   save(); document.getElementById('auth-root').dataset.k=''; render(); scrollTo(0,0);
   for(let i=0;i<4;i++) setTimeout(()=>burst(innerWidth*(.2+.2*i),innerHeight*.35),i*120);
   toast('🎉','Kész is vagy! Üdv a portálon.');
@@ -4310,7 +4331,10 @@ document.addEventListener('submit',e=>{
   if(k==='consent'){ if(!document.getElementById('cs-terms').checked||!document.getElementById('cs-data').checked) return; acceptConsent(document.getElementById('cs-mkt').checked); }
 });
 document.addEventListener('change',e=>{
-  if(e.target.closest&&e.target.closest('.cons-form')){ const ok=document.getElementById('cs-terms').checked&&document.getElementById('cs-data').checked; const b=document.getElementById('cs-ok'); if(b) b.disabled=!ok; }
+  if(e.target.closest&&e.target.closest('.cons-form')){ const t=document.getElementById('cs-terms').checked, d=document.getElementById('cs-data').checked, ok=t&&d, n=(t?1:0)+(d?1:0); const b=document.getElementById('cs-ok'); if(b) b.disabled=!ok;
+    const f=document.getElementById('cp-fill'), m=document.getElementById('cp-msg'), pr=document.getElementById('cprog'), l=document.getElementById('cp-last');
+    if(f) f.style.width=(66+n*17)+'%'; if(pr) pr.classList.toggle('done',ok); if(l) l.classList.toggle('ok',ok);
+    if(m) m.textContent= ok?'Minden megvan, indulhatunk! 🎉': n===1?'Még egy pipa, és kész vagy.':'Már csak két pipa, és kész vagy.'; }
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='au-pw'){ const r=document.getElementById('au-rules'); if(!r) return; const p=e.target.value; const t={len:p.length>=8,num:/\d/.test(p),up:/[A-ZÁÉÍÓÖŐÚÜŰ]/.test(p)}; r.querySelectorAll('li').forEach(li=>li.classList.toggle('ok',t[li.dataset.r])); }
