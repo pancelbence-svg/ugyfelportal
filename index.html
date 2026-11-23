@@ -2081,6 +2081,18 @@ button.sth:hover{border-color:var(--teal)}
   .otp{gap:7px;justify-content:space-between}
   .otp-d{width:calc((100% - 35px)/6);height:54px;font-size:20px;border-radius:14px}
 }
+
+/* ===== v32: márványlap kártya, körök nélkül ===== */
+.auth.neo-bg{background:radial-gradient(1100px 700px at 85% 10%,rgba(80,195,200,.16),transparent 60%),radial-gradient(900px 600px at 0% 100%,rgba(255,255,255,.9),transparent 60%),linear-gradient(180deg,#EEF3F4,#E4ECED)}
+.auth.neo-bg .auth-card.neo{position:relative;background:linear-gradient(155deg,#FFFFFF 0%,#F7FAFA 45%,#EEF3F4 100%);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 1px 0 #fff inset,0 -2px 0 rgba(180,195,198,.35) inset,0 10px 0 -2px #DCE5E7,0 12px 0 -2px #CBD7DA,0 30px 60px -18px rgba(40,70,75,.35),0 60px 90px -40px rgba(40,70,75,.25)}
+.auth.neo-bg .auth-card.neo::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.85),transparent 55%),linear-gradient(115deg,transparent 40%,rgba(190,205,208,.12) 48%,transparent 56%),linear-gradient(160deg,transparent 62%,rgba(190,205,208,.10) 66%,transparent 70%)}
+.auth.neo-bg .auth-card.neo > *{position:relative}
+.lockpane{background:linear-gradient(160deg,#F4F8F9,#E8EFF0);box-shadow:inset 6px 6px 14px rgba(150,170,175,.35),inset -6px -6px 14px rgba(255,255,255,.9)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .auth.neo-bg{background:radial-gradient(1100px 700px at 85% 10%,rgba(80,195,200,.10),transparent 60%),linear-gradient(180deg,#1E2527,#171D1F)}
+ :root:not([data-theme="light"]) .auth.neo-bg .auth-card.neo{background:linear-gradient(155deg,#2A3335 0%,#232B2D 50%,#1D2426 100%);border-color:rgba(255,255,255,.06);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 0 -2px #151A1C,0 12px 0 -2px #101416,0 30px 60px -18px rgba(0,0,0,.7)}
+ :root:not([data-theme="light"]) .auth.neo-bg .auth-card.neo::before{background:radial-gradient(120% 60% at 20% 0%,rgba(255,255,255,.05),transparent 55%)}
+ :root:not([data-theme="light"]) .lockpane{background:linear-gradient(160deg,#20282A,#1A2022);box-shadow:inset 6px 6px 14px rgba(0,0,0,.5),inset -6px -6px 14px rgba(255,255,255,.03)} }
+@media (max-width:760px){ .auth.neo-bg .auth-card.neo{box-shadow:0 1px 0 #fff inset,0 8px 0 -2px #DCE5E7,0 10px 0 -2px #CBD7DA,0 24px 44px -18px rgba(40,70,75,.35)} }
 </style>
 </head>
 <body>
@@ -4179,12 +4191,12 @@ const FINE=[
   ['Kivel állsz kapcsolatban?','Páncél Bence György függő biztosításközvetítő (MNB nyilvántartási szám: 114061808346), valamint a Prosoul Kft. (MNB nyilvántartási szám: 221031700095). Felügyeleti szervünk a Magyar Nemzeti Bank. Más biztosítóknál lévő szerződéseidet ezen a felületen csak nyilvántartjuk a kérésedre; ez nem jelenti azt, hogy azokat én közvetítettem vagy kezelem.'],
   ['Az adataid és a jogaid','Az adataidat bizalmasan kezelem, a biztosítási titokra vonatkozó szabályok szerint, és harmadik félnek nem adom át. Bármikor kérheted az adataid másolatát, helyesbítését vagy törlését, és visszavonhatod a hozzájárulásaidat: elég egy üzenet vagy e-mail, a fiók törlését pedig a Profilom oldal alján is kérheted. A visszavonás nem érinti a korábbi adatkezelés jogszerűségét. Panasszal a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH) fordulhatsz. A részleteket az Adatkezelési tájékoztató tartalmazza.']
 ];
-function authShell(inner,ic='lock'){ return `<div class="auth neo-bg"><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><i class="bub b4"></i><div class="auth-brand top">${brandHTML()}</div><div class="auth-card neo"><div class="neo-ic">${svg(ic)}</div>${inner}</div><div class="auth-foot">${esc(S.advisor.legal||'')}</div></div>`; }
+function authShell(inner,ic='lock'){ return `<div class="auth neo-bg"><div class="auth-brand top">${brandHTML()}</div><div class="auth-card neo"><div class="neo-ic">${svg(ic)}</div>${inner}</div><div class="auth-foot">${esc(S.advisor.legal||'')}</div></div>`; }
 function authHTML(){
   const hh=HH('h1'), em=AUTHMAIL||S.auth.email||'';
-  if(AUTHV==='code') return `<div class="auth neo-bg"><i class="bub b1"></i><i class="bub b3"></i><div class="auth-brand top">${brandHTML()}</div>
+  if(AUTHV==='code') return `<div class="auth neo-bg"><div class="auth-brand top">${brandHTML()}</div>
     <div class="auth-card neo neo-wide">
-      <div class="lockpane"><div class="rings"><i></i><i></i><i></i></div>
+      <div class="lockpane">
         <div class="lock3d"><span class="shackle"></span><span class="lbody"><span class="kh"></span><i class="ldot"></i></span></div>
         <div class="lp-foot"><span>Védett belépés</span><em><i></i>Kód elküldve</em></div></div>
       <div class="codepane">
