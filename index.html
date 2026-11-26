@@ -2112,6 +2112,255 @@ button.sth:hover{border-color:var(--teal)}
 .care-l li{font-size:12.5px;line-height:1.5}
 .cchk.extra{border-style:dashed;padding:11px 14px;font-size:12.5px}
 .cchk.extra em{display:inline;margin:0 0 0 4px}
+
+/* ===== v34: Nyugodt rendszer – semleges alap, szín csak jelentéssel ===== */
+:root{--pic-bg:#F0F4F4}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--pic-bg:#243032} }
+:root[data-theme="dark"]{--pic-bg:#243032}
+.picto{border-radius:10px !important}
+.btn.primary{background:#24878C;box-shadow:none}
+.btn.primary:hover{background:#1F7A7F;filter:none}
+/* szekciók: kis nagybetűs címke + vonal, mint egy jó táblázatfej */
+.sec-title{border-bottom:1px solid var(--line);padding-bottom:7px;margin:26px 0 12px}
+.sec-title h2{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-3)}
+/* kategória: színes pötty + szürke felirat */
+.kind,.cc2 .kind{background:transparent !important;color:var(--ink-2) !important;padding:0 !important;margin:0 !important;font-size:11px;font-weight:600;letter-spacing:0;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.kind::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--k,var(--ink-3));flex:none}
+.kind.cur,.kind.notmine{border:1px solid var(--line) !important;border-radius:5px;padding:0 5px !important;font-size:10px;color:var(--ink-3) !important}
+.kind.cur::before,.kind.notmine::before{display:none}
+.kind.sm{font-size:10.5px;margin-right:8px !important}
+.kinds{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ibadge{background:var(--surface-2) !important;color:var(--ink-2) !important;border-color:var(--line) !important;border-radius:5px}
+/* szerződéskártya: adatsűrű, nyugodt */
+.cc.cc2{border-radius:14px;padding:14px 14px 12px;gap:11px}
+.cc.cc2:hover{box-shadow:none;border-color:#A9D9DC}
+.cc2 .cc-top{align-items:flex-start}
+.cc2 .cc-name{font-size:14.5px}
+.cc-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:3px;min-width:0}
+.cc-meta .cc-sub{margin:0;font-size:11px;color:var(--ink-3);min-width:0;overflow:hidden}
+.cc-meta .addr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-kv{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;margin:0;padding-top:10px;border-top:1px solid var(--line-2)}
+.cc-kv>div{min-width:0}
+.cc-kv dt{font-size:10.5px;color:var(--ink-3);margin:0 0 1px}
+.cc-kv dd{margin:0;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;min-width:0;white-space:nowrap}
+.cc-kv dd span{overflow:hidden;text-overflow:ellipsis}
+.cc-kv .pol dd{font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.cc-kv dd b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.cc-kv dd small{font-size:11px;font-weight:500;color:var(--ink-3)}
+.cc-kv .near b{color:var(--warn)}
+.cc-st{border-top:1px dashed var(--line);padding-top:8px;gap:4px 12px}
+.cc-st i:not(.rv){background:transparent !important;padding:0 !important;color:var(--ink-2) !important;font-weight:500}
+.cc-st i:not(.rv) svg{color:var(--ink-3)}
+.cc-st i.ok svg{color:var(--ok)}
+.cc-st i.bl svg{color:var(--teal-ink)}
+.lrow .st i:not(.rv){background:transparent !important;color:var(--ink-2) !important;font-weight:500}
+.lrow .st i.ok svg{color:var(--ok)} .lrow .st i.bl svg{color:var(--teal-ink)}
+/* összegző sáv */
+.sumstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.sumstrip>div{padding:10px 14px;border-left:1px solid var(--line-2);min-width:0}
+.sumstrip>div:first-child{border-left:0}
+.sumstrip span{display:block;font-size:10.5px;color:var(--ink-3)}
+.sumstrip b{display:block;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumstrip small{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumstrip .near b{color:var(--warn)}
+@media (max-width:760px){ .sumstrip b{white-space:normal;font-size:13.5px;line-height:1.3} .sumstrip>div{padding:9px 12px} }
+@media (max-width:760px){ .sumstrip{grid-template-columns:1fr 1fr} .sumstrip>div:nth-child(3){border-left:0} .sumstrip>div:nth-child(n+3){border-top:1px solid var(--line-2)} .sumstrip b{font-size:14px} }
+/* kapcsolat sáv: egy fő gomb, a többi csendes */
+.cbar{background:var(--surface);border-color:var(--line);box-shadow:none}
+.cbar-who .av{box-shadow:0 0 0 2px var(--surface),0 0 0 3px #A9D9DC}
+.cbar-hi,.cbar-hi.done{background:var(--surface) !important;border-color:var(--line) !important;color:var(--ink) !important}
+.cbar-hi.done{color:var(--teal-ink) !important;border-color:#A9D9DC !important}
+.cbar-hi.done .av{box-shadow:none}
+/* napi üzenet: kisebb, nyugodt */
+.cap{background:var(--teal-soft);box-shadow:inset 0 0 0 1.5px #A9D9DC;animation:none;width:42px;height:42px}
+.cap-in{width:32px;height:32px;font-size:16px;background:var(--surface);box-shadow:none}
+.cap-t em{color:var(--teal-ink)}
+@media (max-width:760px){ .cap{width:40px;height:40px} .cap-in{width:30px;height:30px;font-size:15px} }
+/* védőháló: semleges chipek, az emoji adja a színt */
+.cover2{background:var(--surface) !important;border:1px solid var(--line) !important;border-radius:14px}
+.cover2 .cvrow{border-top-color:var(--line-2)}
+.cv.ok{background:var(--surface-2);color:var(--ink)}
+.cv.gap{background:transparent !important;border:1.5px dashed var(--line) !important;color:var(--ink-2) !important}
+.cvb small{color:var(--teal-ink)}
+.cover2 .cvhint{background:var(--surface-3)}
+@media (max-width:760px){ .cc-st i:not(.rv) span{display:inline !important} .cc-st i:not(.rv){padding:0 !important} }
+.hchips button.on{background:var(--teal-soft);border-color:#A9D9DC;color:var(--teal-ink)}
+.hchips button.on em{color:var(--teal-ink)}
+.sec-title h2 span,.sec-title h2 em,.sec-title h2 small{text-transform:none;letter-spacing:0;font-weight:500}
+/* tanácsadói nézet: jelvények és csempék csendesebben */
+.mbadge,.mbadge.t,.mbadge.ok,.mbadge.w{background:transparent !important;color:var(--ink-2) !important;padding:1px 0 !important;font-weight:500}
+.mbadge svg{color:var(--pink)} .mbadge.t svg{color:var(--teal-ink)} .mbadge.ok svg{color:var(--ok)} .mbadge.w svg{color:var(--warn)}
+.dtile{background:var(--surface);position:relative}
+.dtile.alert b{color:var(--ink)}
+.dtile.alert::after{content:"";position:absolute;top:12px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--pink)}
+
+/* ===== v35: ügyfél-kezdőlap: adataim → védőháló → szerződések, minden csukható ===== */
+.fsec-h{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px;margin:24px 0 12px}
+.fsec-t{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:2px 0;color:var(--ink-3);cursor:pointer}
+.fsec-t h2{margin:0;font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--ink-3)}
+.fsec-t:hover h2,.fsec-t:hover{color:var(--ink)}
+.fchev{display:grid;place-items:center;width:16px;height:16px;transition:transform .2s}
+.fchev svg{width:14px;height:14px}
+.folded .fchev{transform:rotate(-90deg)}
+.fsec-note{font-size:11.5px;color:var(--ink-3)}
+.fsec-cnt{font-style:normal;font-size:11px;font-weight:700;color:var(--ink-3);background:var(--surface-2);border-radius:10px;padding:0 7px}
+.fsec-link{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--teal-ink);font-size:12px;font-weight:600;padding:2px 0}
+.fsec-link svg{width:13px;height:13px}
+/* adataim */
+.mydata{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
+.md{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.md-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.md-id{flex:1;min-width:0}
+.md-id b{display:block;font-size:14px;font-weight:700}
+.md-id span{display:block;font-size:11.5px;color:var(--ink-3)}
+.md-kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0;padding-top:10px;border-top:1px solid var(--line-2)}
+.md-kv>div{min-width:0}
+.md-kv dt{font-size:10.5px;color:var(--ink-3)}
+.md-kv dd{margin:0;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-kv dd.empty{font-weight:400;color:var(--ink-3);font-style:italic}
+/* védőháló, kompakt és szimmetrikus */
+.cvm-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:2px 14px}
+.cvm-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2)}
+.cvm-row:first-child{border-top:0}
+.cvm-who{display:flex;align-items:center;gap:8px;min-width:0}
+.cvm-who b{display:block;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cvm-who span{display:block;font-size:10.5px;color:var(--ink-3)}
+.cvm-who .av{width:24px !important;height:24px !important}
+.cvm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
+.cvm{display:flex;align-items:center;gap:6px;height:32px;border-radius:9px;padding:0 8px;font-size:11.5px;min-width:0;border:1px solid transparent;font-family:inherit;color:var(--ink);text-align:left}
+.cvm i{font-style:normal;font-size:13px;flex:none}
+.cvm b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cvm.ok{background:var(--surface-2)}
+.cvm.ok em{margin-left:auto;flex:none;width:14px;height:14px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.cvm.ok em svg{width:8px;height:8px;color:#fff}
+.cvm.gap{background:transparent;border:1.5px dashed var(--line);cursor:pointer}
+.cvm.gap b{color:var(--ink-2)}
+.cvm.gap small{margin-left:auto;flex:none;font-size:10px;font-weight:600;color:var(--teal-ink)}
+.cvm.gap:hover{border-color:var(--teal)}
+/* szerződés: szegélyes sor, a szegélyen címmel */
+.ctlist{display:grid;gap:20px;margin-top:16px}
+.ct{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 14px 12px;transition:border-color .15s}
+.ct:hover{border-color:#A9D9DC}
+.ct.sel{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.ct-lg{position:absolute;top:-11px;left:12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:2px 10px;height:22px;white-space:nowrap;overflow:hidden}
+.ct-lg .kind{font-size:11px}
+.ct-lg .rplate,.ct-lg .plate{transform:scale(.88);transform-origin:left center}
+.ct-lg .kidpill,.ct-lg .goalpill{padding:0 7px;font-size:10.5px}
+.lg-addr{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis}
+.lg-addr svg{width:11px;height:11px;flex:none}
+.ct-head{display:grid;grid-template-columns:34px minmax(0,1fr) 130px 100px auto;gap:12px;align-items:center;cursor:pointer}
+.ct-name{min-width:0}
+.ct-name b{display:block;font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-name span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);margin-top:2px;white-space:nowrap;min-width:0}
+.ct-name em{font-style:normal;color:var(--ink-3);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.ct-num{min-width:0}
+.ct-num span{display:block;font-size:10.5px;color:var(--ink-3)}
+.ct-num b{display:block;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ct-tools{display:flex;align-items:center;gap:4px}
+.fold-b{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--ink-3);display:grid;place-items:center;cursor:pointer}
+.fold-b svg{width:16px;height:16px;transition:transform .2s;transform:rotate(180deg)}
+.ct.fold .fold-b svg{transform:none}
+.fold-b:hover{background:var(--surface-2);color:var(--ink)}
+.ct-body{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+.sw-row{display:flex;align-items:center;gap:10px;min-width:0}
+.sw-t{min-width:0}
+.sw-t b{display:block;font-size:12.5px;font-weight:600}
+.sw-t span{display:block;font-size:11px;color:var(--ink-3)}
+.sw-t .dleft{display:inline;color:var(--ink-2)}
+.sw-t .dleft b{display:inline;font-weight:700;color:var(--ink)}
+.sw-t .dleft.soon b{color:var(--warn)}
+.nseg{margin-left:auto;display:inline-flex;background:var(--surface-2);border-radius:8px;padding:2px;flex:none}
+.nseg button{border:0;background:transparent;font-size:11px;font-weight:600;color:var(--ink-3);padding:3px 8px;border-radius:6px;font-family:inherit}
+.nseg button.on{background:var(--surface);color:var(--teal-ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+/* iPhone-szerű kapcsoló */
+.isw{position:relative;flex:none;width:44px;height:26px;border-radius:13px;border:0;padding:0;background:#D7DEDF;cursor:pointer;transition:background .2s}
+.isw .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.22);transition:transform .22s cubic-bezier(.3,1.4,.5,1);display:grid;place-items:center}
+.isw.on{background:#34C759}
+.isw.on .knob{transform:translateX(18px)}
+.isw.locked{cursor:default}
+.isw.locked .knob svg{width:11px;height:11px;color:#2E9B6C}
+:root[data-theme="dark"] .isw:not(.on){background:#3A4547}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .isw:not(.on){background:#3A4547} }
+/* csoport fejléc csukható */
+.gt-b{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;min-width:0}
+.gt-b span:last-child{font-weight:400;color:var(--ink-3);font-size:12px}
+.foldall svg{width:14px;height:14px}
+@media (max-width:760px){
+  .ct{padding:18px 12px 12px}
+  .ct-head{grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) auto;row-gap:8px}
+  .ct-head .picto{grid-row:1 / span 2;align-self:start}
+  .ct-name{grid-column:2 / 4}
+  .ct-tools{grid-column:4;grid-row:1}
+  .ct-body{grid-template-columns:1fr;gap:12px}
+  .cvm-row{grid-template-columns:1fr;gap:8px}
+  .cvm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .md-kv{grid-template-columns:1fr 1fr}
+  .foldall{order:5}
+}
+.cvm-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gt-b{white-space:nowrap}
+@media (max-width:760px){ .group-title .gsel{font-size:0;gap:0} .group-title .gsel .chk{font-size:12px} .sw-row{flex-wrap:wrap} .nseg{margin-left:54px} .cvm-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* ===== v36: szimmetria, egységes méretek ===== */
+:root{--ctl-h:36px;--gap:12px}
+.toolbar{gap:8px;margin:0 0 4px}
+.toolbar>.btn,.toolbar .viewseg{height:var(--ctl-h)}
+.toolbar .viewseg{align-items:stretch}
+.toolbar .viewseg button{padding:0 12px}
+.foldall{border:1px solid var(--line) !important;background:var(--surface) !important;color:var(--ink) !important}
+.fsec-h{margin:26px 0 var(--gap);min-height:28px}
+.page-head{margin-bottom:6px}
+.mydata,.ctlist{gap:var(--gap)}
+.ctlist{gap:22px;margin-top:18px}
+.md{padding:14px;display:flex;flex-direction:column}
+.md-h{min-height:40px}
+.md-kv dd{line-height:1.35}
+/* védőháló: azonos csempék, azonos sormagasság */
+.cvm-box{padding:0 14px}
+.cvm-row{grid-template-columns:170px minmax(0,1fr);padding:12px 0;min-height:58px}
+.cvm-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cvm{height:34px;padding:0 10px;gap:7px;border-radius:10px}
+.cvm.gap{border:1.5px dashed var(--line)}
+.cvm.ok em,.cvm.gap small{width:16px;height:16px;border-radius:50%;margin-left:auto;flex:none;display:grid;place-items:center}
+.cvm.gap small{background:var(--teal-soft);color:var(--teal-ink)}
+.cvm.gap small svg{width:10px;height:10px}
+/* szerződéssor: fix oszlopok, azonos magasság */
+.ct{padding:20px 16px 14px}
+.ct-head{grid-template-columns:36px minmax(0,1fr) 140px 110px 70px;min-height:40px}
+.ct-head .picto{width:36px !important;height:36px !important}
+.ct-tools{justify-content:flex-end;gap:6px}
+.ct-tools .chk,.fold-b{width:28px;height:28px}
+.ct-body{grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:14px;padding-top:12px}
+.sw-row{min-height:40px;flex-wrap:nowrap !important}
+.sw-t{flex:1}
+.sw-t b,.sw-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nseg{margin-left:auto !important;align-items:center;height:28px}
+.nseg button{min-width:30px;padding:0 6px;height:24px}
+.nseg i{font-style:normal;font-size:10.5px;color:var(--ink-3);padding:0 6px 0 4px}
+.ct-lg{height:24px;top:-12px;padding:0 10px}
+@media (max-width:760px){
+  :root{--ctl-h:40px}
+  .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .toolbar>.btn.primary{grid-column:1 / -1}
+  .toolbar .viewseg,.toolbar>.btn{width:100%;justify-content:center}
+  .toolbar .viewseg button{flex:1;justify-content:center}
+  .toolbar .foldall{grid-column:1 / -1}
+  .toolbar .sp,.toolbar .sel-info{display:none}
+  .hchips{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin:0 0 10px}
+  .hchips button{justify-content:center;min-width:0;padding:5px 6px !important;height:34px;overflow:hidden;white-space:nowrap}
+  .hchips button > svg,.hchips .av{flex:none}
+  .ct{padding:20px 12px 12px}
+  .ct-head{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 62px;row-gap:10px;column-gap:10px}
+  .ct-head .picto{grid-row:1 / span 2}
+  .ct-name{grid-column:2 / 4}
+  .ct-tools{grid-column:4;grid-row:1}
+  .ct-body{grid-template-columns:1fr;gap:8px}
+  .cvm-row{grid-template-columns:1fr;gap:10px}
+  .cvm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mydata{gap:10px}
+  .md-kv{gap:8px 12px}
+  .group-title{margin:18px 0 6px}
+}
 </style>
 </head>
 <body>
@@ -2245,7 +2494,7 @@ ILL.building = C=>`<rect x="17" y="13" width="30" height="40" rx="4" fill="${C}"
 ILL.coins = C=>`<ellipse cx="31" cy="38" rx="18" ry="13.5" fill="${C}"/><path d="M19.5 28.5 18 21l7.5 4z" fill="${C}"/><rect x="45" y="34" width="7.5" height="8" rx="3.2" fill="${C}"/><circle cx="48" cy="37" r=".9" fill="${INK}"/><circle cx="48" cy="39.6" r=".9" fill="${INK}"/><rect x="20" y="47.5" width="5" height="6" rx="2" fill="${C}"/><rect x="35" y="47.5" width="5" height="6" rx="2" fill="${C}"/><rect x="27" y="25.5" width="9" height="2.6" rx="1.3" fill="${INK}" opacity=".45"/><circle cx="31.5" cy="15" r="6" fill="#FFD25A" stroke="#E0A800" stroke-width="1.5"/><path d="M31.5 12.5v5" stroke="#E0A800" stroke-width="1.5" stroke-linecap="round"/>${face(30,38,.8)}`;
 function picto(t, size){
   const ill = ILL[t.i] ? ILL[t.i](t.c) : `<circle cx="32" cy="32" r="18" fill="${t.c}"/><g transform="translate(20 20)" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">${I[t.i]||I.doc}</g>`;
-  return `<span class="picto" style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.3)}px"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${t.c}" fill-opacity=".13"/>${ill}</svg></span>`;
+  return `<span class="picto" style="width:${size}px;height:${size}px;border-radius:${Math.round(size*.3)}px"><svg viewBox="0 0 64 64"><rect width="64" height="64" style="fill:var(--pic-bg)"/>${ill}</svg></span>`;
 }
 
 const ICON_CHOICES = ['car','carShield','carPlus','house','heart','sprout','balloon','briefcase','stetho','hammer','shield','plane','cross','bandage','paw','building','coins','umbrella','bike','boat','laptop','gem','leaf','doc'];
@@ -2391,7 +2640,7 @@ function migrate(){
   }
 }
 let HIST=[], FUT=[], lastSnap=null;
-const UI_KEYS=['seen','role','page','hh','holder','view','auth'];
+const UI_KEYS=['seen','role','page','hh','holder','view','auth','fold'];
 const snapOf = () => { const o={...S}; UI_KEYS.forEach(k=>delete o[k]); return JSON.stringify(o); };
 const keepUI = obj => { UI_KEYS.forEach(k=>obj[k]=S[k]); return obj; };
 const persist = () => { try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); }catch(e){ toast('⚠️','A kép túl nagy a mentéshez, próbálj kisebbet.'); } };
@@ -2670,7 +2919,7 @@ function detailSheet(c){
   return `<div class="dscrim" data-dscrim><div class="dsheet" role="dialog" aria-modal="true" tabindex="-1" aria-label="${esc(cTitle(c))}">
     <div class="dbar"><button class="dback" data-act="detail-close">${svg('arrL')}<span>Vissza</span></button><span class="dbar-t">${esc(t.n)}</span><button class="icon-btn dx" data-act="detail-close" aria-label="Bezárás">${svg('x')}</button></div>
     <div class="dhero">
-      <div class="dh-top">${picto(t,56)}<div class="dh-id"><div class="kinds"><span class="kind" style="background:${t.c}14;color:${t.c}">${esc(t.n)}</span>${c.cur==='EUR'?'<span class="kind cur">EUR</span>':''}${S.role==='advisor'&&ownOf(c)!=='me'?`<span class="kind notmine">${ownOf(c)==='direct'?'Közvetlen':ownOf(c)==='other'?'Nem nálam':'Jelöletlen'}</span>`:''}</div>
+      <div class="dh-top">${picto(t,56)}<div class="dh-id"><div class="kinds"><span class="kind" style="--k:${t.c}">${esc(t.n)}</span>${c.cur==='EUR'?'<span class="kind cur">EUR</span>':''}${S.role==='advisor'&&ownOf(c)!=='me'?`<span class="kind notmine">${ownOf(c)==='direct'?'Közvetlen':ownOf(c)==='other'?'Nem nálam':'Jelöletlen'}</span>`:''}</div>
         <h2>${esc(cTitle(c))}${t.kind==='vehicle'&&c.plate?plateHTML(c.plate):''}</h2>${sub?`<div class="cc-sub">${sub}</div>`:''}<div class="dh-holder">${miniAv(h,20)}<span>${esc(h.name||'')}</span></div></div></div>
       <div class="dh-nums">
         <div><span>${f.n} díj</span><b>${fmtC(c.fee/f.p,c.cur)}</b><small>${f.p>1?`évente ${fmtC(c.fee,c.cur)}`:'egy összegben'}</small></div>
@@ -2866,37 +3115,100 @@ function contactBar(hh,all){
       <button class="btn cbar-hi ${anyRev?'done':''}" data-act="req-review">${anyRev?`${advisorAv(20)}<span class="l">Bence átnézi a szerződéseidet</span><span class="s">Bence átnézi</span>${svg('check','stroke-width="3" class="okc"')}`:`${svg('search')}<span class="l">Kérem Bence felülvizsgálatát</span><span class="s">Felülvizsgálatot kérek</span>`}</button>
       <button class="btn" data-act="req-talk">${svg('calendar')}<span class="l">Évfordulós átbeszélést kérek</span><span class="s">Évfordulós átbeszélés</span></button></div></div>`;
 }
+const isFold = k => !!(S.fold||{})[k];
+const foldBtn = (k,label) => `<button class="fold-b" data-fold="${k}" aria-expanded="${!isFold(k)}" aria-label="${isFold(k)?'Kinyitás':'Összecsukás'}: ${esc(label)}">${svg('chev')}</button>`;
+function foldHead(k,title,extra=''){
+  return `<div class="fsec-h ${isFold(k)?'folded':''}"><button class="fsec-t" data-fold="${k}" aria-expanded="${!isFold(k)}"><span class="fchev">${svg('chev')}</span><h2>${title}</h2></button>${extra}</div>`;
+}
+function myDataHTML(hh,all){
+  return `<div class="mydata">${hh.holders.map(h=>{
+    const cs=all.filter(c=>c.holder===h.id), co=h.kind==='company';
+    const rows=co?[['Székhely',h.seat],['Adószám',h.taxNo],['Telefon',fmtPhone(h.phone)],['E-mail',h.email]]
+      :[['Született',[h.birthPlace,h.birthDate?huDate(h.birthDate):''].filter(Boolean).join(', ')],['Lakcím',h.address],['Telefon',fmtPhone(h.phone)],['E-mail',h.email]];
+    const age=co?null:ageAt(h.birthDate);
+    return `<section class="md">
+      <div class="md-h">${faceHTML(h,38,false)}<div class="md-id"><b>${esc(h.name)}</b><span>${co?'Cég':age!=null?age+' éves':'Magánszemély'} · ${cs.length} szerződés</span></div><button class="icon-btn" data-edit-holder="${h.id}" aria-label="Adatok szerkesztése">${svg('pen')}</button></div>
+      <dl class="md-kv">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?'':'empty'}">${v?esc(v):'nincs megadva'}</dd></div>`).join('')}</dl></section>`;}).join('')}</div>`;
+}
+function coverMini(hh,all){
+  const rows=hh.holders.map(h=>{
+    const cs=all.filter(c=>c.holder===h.id), kinds=new Set(cs.map(c=>c.type==='tokeepito'?'tokeepito':T(c.type).kind));
+    const defs=COVER[h.kind==='company'?'company':'person'], hide=h.hideGaps||[];
+    const items=defs.filter(d=>kinds.has(d.k)||(!d.only&&!hide.includes(d.k)));
+    if(!items.length) return '';
+    const have=items.filter(d=>kinds.has(d.k)).length;
+    return `<div class="cvm-row"><div class="cvm-who">${miniAv(h,24)}<div><b>${esc(h.kind==='company'?h.name:givenName(h.name)||h.name)}</b><span>${have}/${items.length} terület</span></div></div>
+      <div class="cvm-grid">${items.map(d=>kinds.has(d.k)
+        ?`<span class="cvm ok"><i>${d.e}</i><b>${d.n}</b><em>${svg('check','stroke-width="3.2"')}</em></span>`
+        :`<button class="cvm gap" data-gap="${h.id}:${d.k}${d.calc?':'+d.calc:''}"><i>${d.e}</i><b>${d.n}</b><small title="${d.calc?'Számold ki':'Beszéljünk róla'}">${svg('arrR')}</small></button>`).join('')}</div></div>`;
+  }).join('');
+  return rows.trim()?`<div class="cvm-box">${rows}</div>`:'';
+}
+function legendKey(c,t){
+  const d=c.details||{};
+  if(t.kind==='vehicle'&&c.plate) return plateHTML(c.plate);
+  if(t.kind==='child'&&d.childName) return `<span class="kidpill">${d.childBorn===0?'👶':'🎈'} ${esc(d.childName)}${d.childBorn===0?', hamarosan érkezik':d.childBirth?', '+kidAge(d.childBirth):''}</span>`;
+  if(t.kind==='savings'&&d.goal) return `<span class="goalpill">🎯 ${esc(d.goal)}</span>`;
+  if(t.kind==='property'&&c.address) return `<span class="lg-addr">${svg('pin')}${esc(c.address)}</span>`;
+  return '';
+}
+function iswitch(on,attrs,locked){ return `<button class="isw ${on?'on':''} ${locked?'locked':''}" role="switch" aria-checked="${on}" ${attrs}><span class="knob">${locked?svg('lock'):''}</span></button>`; }
+function ctRow(c){
+  const t=T(c.type), f=FREQ[c.freq]||FREQ.eves, a=nextAnn(c), sel=selected.has(c.id), k='c:'+c.id, fold=isFold(k), life=isLife(c), isC=S.role==='client';
+  const key=legendKey(c,t), own=S.role==='advisor'&&ownOf(c)!=='me'?`<span class="kind notmine">${ownOf(c)==='direct'?'Közvetlen':ownOf(c)==='other'?'Nem nálam':'Jelöletlen'}</span>`:'';
+  const n=(c.notify||[])[0];
+  const rv=c.review
+    ? `<div class="sw-row">${iswitch(true,isC?'data-act="rv-locked"':`data-review-done="${c.id}"`,true)}<div class="sw-t"><b>${isC?'Bence felülvizsgálatát kérted':'Felülvizsgálatot kért'}</b><span>${huShort(c.review)} · ${isC?'Bence hamarosan jelentkezik':'kattints, ha átnézted'}</span></div></div>`
+    : `<div class="sw-row">${iswitch(false,`data-creview="${c.id}"`)}<div class="sw-t"><b>Bence felülvizsgálatát kérem</b><span>Bence átnézi, és jelentkezik</span></div></div>`;
+  const nt = life
+    ? `<div class="sw-row">${iswitch(!!c.reviewAtAnniv,`data-tg="reviewAtAnniv:${c.id}"`)}<div class="sw-t"><b>Évfordulós átbeszélést kérek</b><span>${c.reviewAtAnniv?`<span class="dleft">${a.days===0?'Ma van az évforduló':`Még <b>${a.days} nap</b> az évfordulóig`}</span>`:'Évente egyszer átnézzük együtt'}</span></div></div>`
+    : `<div class="sw-row">${iswitch(!!n,`data-notify="${c.id}:on"`)}<div class="sw-t"><b>Évfordulós értesítést kérek</b><span>${n?`<span class="dleft ${a.days<=n?'soon':''}">${a.days===0?'Ma van az évforduló':`Még <b>${a.days} nap</b> az évfordulóig`}</span>`:'Szólunk, mielőtt lejár'}</span></div>${n?`<div class="nseg" title="Ennyi nappal az évforduló előtt szólunk">${[60,45].map(d=>`<button class="${n===d?'on':''}" data-notify="${c.id}:${d}">${d}</button>`).join('')}<i>nap</i></div>`:''}</div>`;
+  return `<article class="ct ${fold?'fold':''} ${sel?'sel':''}" id="c-${c.id}">
+    <div class="ct-lg"><span class="kind" style="--k:${t.c}">${esc(t.n)}</span>${key}${c.cur==='EUR'?'<span class="kind cur">EUR</span>':''}${own}</div>
+    <div class="ct-head" data-cd="${c.id}" role="button" tabindex="0" aria-label="${esc(cTitle(c))}: részletek">
+      ${picto(t,34)}
+      <div class="ct-name"><b>${esc(cTitle(c))}</b><span>${esc(c.insurer||'–')}<em>${esc(c.policy||'')}</em></span></div>
+      <div class="ct-num"><span>${f.n} díj</span><b>${fmtC(c.fee/f.p,c.cur)}</b></div>
+      <div class="ct-num"><span>Évforduló</span><b>${huShort(a.date)}</b></div>
+      <div class="ct-tools"><button class="chk ${sel?'on':''}" data-sel="${c.id}" aria-label="Kijelölés PDF-hez" aria-pressed="${sel}">${svg('check','stroke-width="3"')}</button>${foldBtn(k,cTitle(c))}</div>
+    </div>
+    ${fold?'':`<div class="ct-body">${rv}${nt}</div>`}
+  </article>`;
+}
 function pageContracts(){
   const hh=curHH(), all=hhContracts(hh);
   if(S.holder!=='all' && !holderOf(hh,S.holder)) S.holder='all';
   const list=S.holder==='all'?all:all.filter(c=>c.holder===S.holder);
   const first=hh.nick||givenName(hh.holders[0].name);
-  const profiles=hh.holders.map(h=>profileCard(h,all.filter(c=>c.holder===h.id))).join('')+`<button class="prof add" data-act="add-holder">${svg('plus')}Új ügyfélkártya</button>`;
   const selCount=[...selected].filter(id=>list.some(c=>c.id===id)).length;
   const groups = hh.holders.map(h=>[h,list.filter(c=>c.holder===h.id)]).filter(g=>g[1].length);
-  const renderGroup = cs => S.view==='list' ? listTable(cs) : `<div class="grid">${cs.map(card).join('')}</div>`;
+  const anyOpen=list.some(c=>!isFold('c:'+c.id));
+  const renderGroup = cs => S.view==='list' ? listTable(cs) : `<div class="ctlist">${cs.map(ctRow).join('')}</div>`;
   const body = !list.length ? `<div class="empty"><b>Még nincs itt szerződés</b>Add hozzá az elsőt, és máris egy helyen látod.<br><button class="btn primary" data-act="add-contract">${svg('plus')}Új szerződés</button></div>`
-    : groups.map(([h,cs])=>{ const ids=cs.map(c=>c.id), all=ids.every(id=>selected.has(id)); return `<div class="group-title">${miniAv(h,22)}${esc(h.name)}<span>${cs.length} szerződés</span>${S.view!=='list'?`<label class="gsel">Mind kijelölése<button class="chk ${all?'on':''}" data-selall="${ids.join(',')}" aria-label="Mind kijelölése">${svg('check','stroke-width="3"')}</button></label>`:''}</div>`+renderGroup(cs); }).join('');
-  const totals=sumByCur(list);
+    : groups.map(([h,cs])=>{ const gk='g:'+h.id, ids=cs.map(c=>c.id), allS=ids.every(id=>selected.has(id)); return `<div class="group-title ${isFold(gk)?'folded':''}"><button class="gt-b" data-fold="${gk}" aria-expanded="${!isFold(gk)}"><span class="fchev">${svg('chev')}</span>${miniAv(h,22)}${esc(h.name)}<span>${cs.length} szerződés</span></button><label class="gsel">Mind kijelölése<button class="chk ${allS?'on':''}" data-selall="${ids.join(',')}" aria-label="Mind kijelölése">${svg('check','stroke-width="3"')}</button></label></div>`+(isFold(gk)?'':renderGroup(cs)); }).join('');
+  const multi=hh.holders.length>1;
   return `
     <div class="page-head"><div><h1>${S.role==='client'?`Szia, ${esc(first)}! <span class="wave">👋</span> <button class="icon-btn nickedit" data-act="edit-nick" title="Hogyan szólítsunk?" aria-label="Megszólítás szerkesztése">${svg('pen')}</button>`:esc(hh.name)}</h1><p class="sub">Minden biztosításod egy helyen.</p></div>${S.role==='client'?`<button class="capbtn" data-act="tip" aria-label="Napi üzeneted"><span class="cap"><span class="cap-in">🍀</span></span><span class="cap-t"><b>Napi üzeneted</b><em>Pattintsd fel!</em></span></button>`:''}</div>
-    ${S.role==='client'?contactBar(hh,all):''}
-    ${S.holder!=='all'?`<div class="filter-note">Csak <b style="color:var(--ink)">${esc(holderOf(hh,S.holder).name)}</b> szerződései látszanak.<button data-holder="all">Összes mutatása</button></div>`:''}
-    ${coverPanel(hh,all,true)}
+    ${foldHead('s:data',S.role==='client'?(multi?'Adataim és cégem':'Adataim'):'Ügyfél adatai',`<button class="fsec-link" data-go="profile">Profil ${svg('arrR')}</button>`)}
+    ${isFold('s:data')?'':myDataHTML(hh,all)}
+    ${foldHead('s:cover','Védőháló',`<span class="fsec-note">ami megvan, és ami hiányozhat</span>`)}
+    ${isFold('s:cover')?'':coverMini(hh,all)}
     ${searchBox('gs-page')}
-    <div class="sec-title" id="c-list-top"><h2>Szerződések</h2></div>
-    ${hh.holders.length>1?`<div class="hchips"><button class="${S.holder==='all'?'on':''}" data-hchip="all">${svg('grid')}Összes együtt <em>${all.length}</em></button>${hh.holders.map(h=>`<button class="${S.holder===h.id?'on':''}" data-hchip="${h.id}">${miniAv(h,20)}${esc(givenName(h.name)&&h.kind!=='company'?givenName(h.name):h.name)} <em>${all.filter(c=>c.holder===h.id).length}</em></button>`).join('')}</div>`:''}
+    ${foldHead('s:list','Szerződések',`<em class="fsec-cnt">${list.length}</em>`)}
+    ${isFold('s:list')?'':`
+    ${S.holder!=='all'?`<div class="filter-note">Csak <b style="color:var(--ink)">${esc(holderOf(hh,S.holder).name)}</b> szerződései látszanak.<button data-holder="all">Összes mutatása</button></div>`:''}
+    ${multi?`<div class="hchips"><button class="${S.holder==='all'?'on':''}" data-hchip="all">${svg('grid')}Összes <em>${all.length}</em></button>${hh.holders.map(h=>`<button class="${S.holder===h.id?'on':''}" data-hchip="${h.id}">${miniAv(h,20)}${esc(givenName(h.name)&&h.kind!=='company'?givenName(h.name):h.name)} <em>${all.filter(c=>c.holder===h.id).length}</em></button>`).join('')}</div>`:''}
     <div class="toolbar">
       <button class="btn primary" data-act="add-contract">${svg('plus')}Új szerződés</button>
-      <div class="viewseg"><button class="${S.view!=='list'?'on':''}" data-view="cards">${svg('grid')}Kártyák</button><button class="${S.view==='list'?'on':''}" data-view="list">${svg('list')}Lista</button></div>
+      <div class="viewseg"><button class="${S.view!=='list'?'on':''}" data-view="cards">${svg('grid')}Részletes</button><button class="${S.view==='list'?'on':''}" data-view="list">${svg('list')}Tömör</button></div>
+      ${S.view!=='list'&&list.length?`<button class="btn ghost foldall" data-act="fold-all">${svg('chev')}${anyOpen?'Mind összecsuk':'Mind kinyit'}</button>`:''}
       <div class="sp"></div>
       <span class="sel-info">${selCount?`${selCount} kijelölve`:''}</span>
       <button class="btn" data-act="pdf">${svg('download')}${selCount?'Kijelöltek PDF-ben':'PDF letöltése'}</button>
-      ${(()=>{ const all=list.length&&list.every(c=>selected.has(c.id)); return `<button class="btn selall ${all?'on':''}" data-act="${all?'sel-clear':'sel-all'}"><span class="chk ${all?'on':''}">${svg('check','stroke-width="3"')}</span>${all?'Kijelölés törlése':'Összes kijelölése'}</button>`; })()}
+      ${(()=>{ const al=list.length&&list.every(c=>selected.has(c.id)); return `<button class="btn selall ${al?'on':''}" data-act="${al?'sel-clear':'sel-all'}"><span class="chk ${al?'on':''}">${svg('check','stroke-width="3"')}</span>${al?'Kijelölés törlése':'Összes kijelölése'}</button>`; })()}
     </div>
-    ${body}
-    <div class="ownnote">${svg('doc')}<span><b>Ez a te saját nyilvántartásod.</b> A biztosítóktól nem frissül magától: azt látod, amit te rögzítesz, vagy amit kérésedre Bence frissít. A hivatalos adatokat mindig a biztosító dokumentumai tartalmazzák.</span></div>
-    ${list.length?`<div class="totals"><span>Szerződések<b>${list.length} db</b></span><span>Éves díj összesen<b>${fmtSums(totals)}</b></span><span>Havi átlag<b>${fmtSums(totals,12)}</b></span></div>`:''}`;
+    ${body}`}
+    <div class="ownnote">${svg('doc')}<span><b>Ez a te saját nyilvántartásod.</b> A biztosítóktól nem frissül magától: azt látod, amit te rögzítesz, vagy amit kérésedre Bence frissít. A hivatalos adatokat mindig a biztosító dokumentumai tartalmazzák.</span></div>`;
 }
 
 function subLine(c,t){
@@ -2909,7 +3221,7 @@ function subLine(c,t){
 }
 function statusIcons(c){
   const life=isLife(c), n=(c.notify||[])[0];
-  return [c.feeOk?`<i class="ok" title="Saját jelölés: nem a biztosító adata">${svg('check','stroke-width="3"')}<span>${S.role==='client'?'Díj rendezve (saját jelölés)':'Ügyfél szerint rendezve'}</span></i>`:'',
+  return [
     (!life&&n)?`<i class="bl" title="Évfordulós értesítés">${svg('bell')}<span>Értesítés ${n} nap</span></i>`:'',
     c.reviewAtAnniv?`<i class="bl" title="${life?'Évfordulós átbeszélés':'Évfordulón felülvizsgálat'}">${svg('calendar')}<span>${life?'Évfordulós átbeszélés':'Évfordulón átnézzük'}</span></i>`:'',
     c.review?`<i class="rv" title="Bence felülvizsgálja">${advisorAv(16)}<span>Bence átnézi</span></i>`:''].join('');
@@ -2994,13 +3306,18 @@ function metaRight(c){
 }
 function card(c){
   const t=T(c.type), f=FREQ[c.freq]||FREQ.eves, sel=selected.has(c.id), a=nextAnn(c), sub=subLine(c,t), st=statusIcons(c);
+  const extra=`${c.cur==='EUR'?'<span class="kind cur">EUR</span>':''}${S.role==='advisor'&&ownOf(c)!=='me'?`<span class="kind notmine">${ownOf(c)==='direct'?'Közvetlen':ownOf(c)==='other'?'Nem nálam':'Jelöletlen'}</span>`:''}`;
   return `<article class="cc cc2 ${sel?'sel':''}" id="c-${c.id}" data-cd="${c.id}" role="button" tabindex="0" aria-label="${esc(cTitle(c))}: részletek">
-    <div class="cc-top">${picto(t,40)}
-      <div class="cc-main"><div class="kinds"><span class="kind" style="background:${t.c}14;color:${t.c}">${esc(t.n)}</span>${c.cur==='EUR'?'<span class="kind cur">EUR</span>':''}${S.role==='advisor'&&ownOf(c)!=='me'?`<span class="kind notmine">${ownOf(c)==='direct'?'Közvetlen':ownOf(c)==='other'?'Nem nálam':'Jelöletlen'}</span>`:''}</div>
-        <div class="cc-name" title="${esc(cTitle(c))}"><span class="nm">${esc(cTitle(c))}</span>${t.kind==='vehicle'&&c.plate?plateHTML(c.plate):''}</div>${sub?`<div class="cc-sub">${sub}</div>`:''}</div>
+    <div class="cc-top">${picto(t,36)}
+      <div class="cc-main"><div class="cc-name" title="${esc(cTitle(c))}"><span class="nm">${esc(cTitle(c))}</span>${t.kind==='vehicle'&&c.plate?plateHTML(c.plate):''}</div>
+        <div class="cc-meta"><span class="kind" style="--k:${t.c}">${esc(t.n)}</span>${extra}${sub?`<span class="cc-sub">${sub}</span>`:''}</div></div>
       <div class="cc-tools"><button class="chk ${sel?'on':''}" data-sel="${c.id}" aria-label="Kijelölés PDF-hez" aria-pressed="${sel}">${svg('check','stroke-width="3"')}</button></div></div>
-    <div class="cc-ins2">${insBadge(c.insurer,18)}<b>${esc(c.insurer||'Biztosító nincs megadva')}</b><em class="pol">${esc(c.policy||'')}</em></div>
-    <div class="cc-strip"><div><span>${f.n} díj</span><b>${fmtC(c.fee/f.p,c.cur)}</b></div><div class="${a.days<=60?'near':''}"><span>Évforduló</span><b>${huShort(a.date)}</b></div><span class="cc-go" aria-hidden="true">${svg('chev')}</span></div>
+    <dl class="cc-kv">
+      <div><dt>Biztosító</dt><dd>${insBadge(c.insurer,16)}<span>${esc(c.insurer||'–')}</span></dd></div>
+      <div class="pol"><dt>Kötvényszám</dt><dd><span>${esc(c.policy||'–')}</span></dd></div>
+      <div><dt>${f.n} díj</dt><dd><b>${fmtC(c.fee/f.p,c.cur)}</b></dd></div>
+      <div class="${a.days<=30?'near':''}"><dt>Évforduló</dt><dd><b>${huShort(a.date)}</b><small>${a.days===0?'ma':a.days+' nap'}</small></dd></div>
+    </dl>
     ${st?`<div class="cc-st st">${st}</div>`:''}
   </article>`;
 }
@@ -3012,9 +3329,9 @@ function listTable(cs){
     const sub = subLine(c,t);
     return `<div class="lrow" id="c-${c.id}" data-cd="${c.id}" role="button" tabindex="0">
       ${picto(t,30)}
-      <div class="t"><b>${esc(cTitle(c))}${t.kind==='vehicle'&&c.plate?' '+plateHTML(c.plate):''}</b><span class="sub"><span class="kind sm" style="background:${t.c}14;color:${t.c}">${esc(t.n)}</span>${sub}</span></div>
+      <div class="t"><b>${esc(cTitle(c))}${t.kind==='vehicle'&&c.plate?' '+plateHTML(c.plate):''}</b><span class="sub"><span class="kind sm" style="--k:${t.c}">${esc(t.n)}</span>${sub}</span></div>
       <div class="ins hide-s2">${insBadge(c.insurer,22)}<div><b>${esc(c.insurer)}</b><span>${esc(c.policy||'–')}</span></div></div>
-      <div class="an hide-l ${a.days<=60?'near':''}">${huShort(a.date)}</div>
+      <div class="an hide-l ${a.days<=30?'near':''}">${huShort(a.date)}</div>
       <div class="fee"><b>${fmtC(c.fee/f.p,c.cur)}</b><span>${f.adv}</span></div>
       <div class="st hide-l">${statusIcons(c)}</div>
       <button class="chk ${sel?'on':''}" data-sel="${c.id}" aria-label="Kijelölés PDF-hez">${svg('check','stroke-width="3"')}</button>
@@ -4061,7 +4378,7 @@ async function makePDF(){
 // ---------- események ----------
 const C_ = id => S.contracts.find(c=>c.id===id);
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-role],[data-act],[data-sel],[data-selall],[data-chatwith],[data-lf],[data-sideholder],[data-hchip],[data-gs],[data-cmode],[data-ccur],[data-kid],[data-kidadd],[data-kiddel],[data-kidg],[data-kidborn],[data-cgoal],[data-ctage],[data-cpay],[data-chold],[data-cscen],[data-gap],[data-hidegap],[data-tg],[data-notify],[data-feenote],[data-fund],[data-det],[data-edit],[data-edit-holder],[data-face],[data-hreq],[data-creview],[data-review-done],[data-seen],[data-open],[data-quick],[data-view],[data-inslogo],[data-inslogo-x],[data-close],[data-scrim],[data-exp],[data-holder],[data-cd],[data-dscrim],[data-showholder],[data-panel],[data-openc],[data-stat],[data-client],[data-cscrim],[data-home]');
+  const t=e.target.closest('[data-go],[data-role],[data-act],[data-sel],[data-selall],[data-chatwith],[data-lf],[data-sideholder],[data-hchip],[data-gs],[data-cmode],[data-ccur],[data-kid],[data-kidadd],[data-kiddel],[data-kidg],[data-kidborn],[data-cgoal],[data-ctage],[data-cpay],[data-chold],[data-cscen],[data-gap],[data-hidegap],[data-tg],[data-notify],[data-feenote],[data-fund],[data-det],[data-edit],[data-edit-holder],[data-face],[data-hreq],[data-creview],[data-review-done],[data-seen],[data-open],[data-quick],[data-view],[data-inslogo],[data-inslogo-x],[data-close],[data-scrim],[data-exp],[data-holder],[data-cd],[data-dscrim],[data-showholder],[data-panel],[data-openc],[data-stat],[data-client],[data-cscrim],[data-home],[data-fold]');
   if(!t) return;
   if(t.hasAttribute('data-scrim')){ if(e.target===t) closeModal(); return; }
   if(t.hasAttribute('data-cscrim')){ if(e.target===t){ CLIENT=null; render(); } return; }
@@ -4114,6 +4431,7 @@ document.addEventListener('click',e=>{
   if(ds.hreq){ const [kind,hid]=ds.hreq.split(':'), hh=curHH(), cs=hhContracts(hh).filter(c=>c.holder===hid);
     if(!cs.length){ toast('🤔','Ezen a kártyán még nincs szerződés.'); return; }
     if(kind==='review') requestReview(cs,holderOf(hh,hid).name); else setNotifyAll(cs); return; }
+  if(ds.fold){ S.fold ||= {}; S.fold[ds.fold]=!S.fold[ds.fold]; save(); render(); return; }
   if(ds.creview){ requestReview([C_(ds.creview)]); return; }
   if(ds.reviewDone){ const c=C_(ds.reviewDone); c.review=0; touch(c); postMsg(`✅ Átnéztem: ${cDesc(c)}. Ha kérdésed van, írj nyugodtan!`,'advisor'); save(); render(); toast('✅','Lezárva, az ügyfél üzenetet kapott róla.'); return; }
   if(ds.seen){ const c=C_(ds.seen); c.advisorSeenAt=Date.now(); save(); render(); toast('👀','Jelölve: ránéztél.'); return; }
@@ -4127,6 +4445,8 @@ document.addEventListener('click',e=>{
   if(ds.hchip){ S.holder=ds.hchip; save(); render(); const g=document.getElementById('c-list-top'); if(g) g.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if(ds.holder){ S.holder=(ds.holder!=='all'&&S.holder===ds.holder)?'all':ds.holder; save(); render(); return; }
   const a=ds.act;
+  if(a==='rv-locked'){ toast('🔒','Már kérted, Bence hamarosan jelentkezik. Ha mégsem kell, írj neki egy üzenetet.'); return; }
+  if(a==='fold-all'){ const hh=curHH(), cs=hhContracts(hh).filter(c=>S.holder==='all'||c.holder===S.holder); S.fold ||= {}; const open=cs.some(c=>!S.fold['c:'+c.id]); cs.forEach(c=>S.fold['c:'+c.id]=open); save(); render(); return; }
   if(a==='logout'){ S.auth.in=false; S.auth.lastOut=Date.now(); AUTHV='login'; MENU=false; DETAIL=null; SEARCH=false; save(); render(); return; }
   if(a==='mkt-toggle'){ const hh=curHH(); setMarketing(!(hh.consent&&hh.consent.marketing)); return; }
   if(a==='read-fine'){ modal('Nyilatkozat és apróbetű',`<p style="margin:0 0 12px;color:var(--ink-2)">Röviden és érthetően arról, mi ez a felület, és hogyan kezeljük az adataidat.</p>${fineHTML(true)}`,`<button class="btn primary" data-close>Rendben</button>`); return; }
