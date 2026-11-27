@@ -2756,6 +2756,22 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 @media (max-width:1100px){ .uxpd-kv{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){ .uxpd-kv{grid-template-columns:1fr 1fr} .uclh-h{flex-wrap:wrap} .uclh-add{margin-left:auto} }
 @media (max-width:760px){ .uxpd-acts{display:grid;grid-template-columns:1fr 1fr} .uxpd-acts .btn{justify-content:center;height:38px} }
+
+/* portál/ÁSZF jelölés, további adatok */
+.upt{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:10.5px;font-weight:600;color:var(--ink-3);background:var(--surface-2);border-radius:20px;padding:1px 8px;white-space:nowrap}
+.upt.on{color:var(--ok);background:var(--ok-soft)}
+.upt svg{width:10px;height:10px}
+.uportal{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3);margin:-2px 0 10px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
+.uportal > svg{width:14px;height:14px;padding:2px;border-radius:50%;background:var(--surface-2);color:var(--ink-3);flex:none}
+.uportal.on > svg{background:var(--ok-soft);color:var(--ok)}
+.uportal.on > span:first-of-type{color:var(--ok);font-weight:600}
+.uportal b{color:var(--ink);font-weight:600}
+.uxpd-kv .xtra dt{display:flex;align-items:center;gap:4px}
+.xdel{border:0;background:transparent;padding:0;width:14px;height:14px;display:grid;place-items:center;color:var(--ink-3);cursor:pointer;opacity:0;transition:opacity .15s}
+.xdel svg{width:10px;height:10px}
+.xtra:hover .xdel{opacity:1}
+@media (hover:none){ .xdel{opacity:1} }
+@media (max-width:760px){ .uxpd-acts{grid-template-columns:1fr 1fr} .uxpd-acts .btn:last-child{grid-column:1 / -1} }
 </style>
 </head>
 <body>
@@ -3954,7 +3970,7 @@ const nrm = v => String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g
 const nrmC = v => nrm(v).replace(/[\s.\-\/]/g,'');
 function clFields(h){
   const F=[['Név',h.name]];
-  h.holders.forEach(x=>{ F.push([x.kind==='company'?'Cég':'Név',x.name],['Anyja neve',x.mother],['Lakcím',x.address],['Székhely',x.seat],['Adószám',x.taxNo],['Cégjegyzékszám',x.regNo],['Kapcsolattartó',x.contact],['Telefon',x.phone],['E-mail',x.email],['Születési hely',x.birthPlace],['Születési idő',x.birthDate?fullDate(x.birthDate):'']); (x.kids||[]).forEach(k=>F.push(['Gyermek',k.name])); });
+  h.holders.forEach(x=>{ F.push([x.kind==='company'?'Cég':'Név',x.name],['Anyja neve',x.mother],['Lakcím',x.address],['Székhely',x.seat],['Adószám',x.taxNo],['Cégjegyzékszám',x.regNo],['Kapcsolattartó',x.contact],['Telefon',x.phone],['E-mail',x.email],['Születési hely',x.birthPlace],['Születési idő',x.birthDate?fullDate(x.birthDate):'']); (x.kids||[]).forEach(k=>F.push(['Gyermek',k.name])); (x.extra||[]).forEach(e=>F.push([e.k,e.v])); });
   hhContracts(h).forEach(c=>{ const d=c.details||{}; F.push(['Rendszám',c.plate?fmtPlate(c.plate):'',c.id],['Kötvényszám',c.policy,c.id],['Kockázatviselés helye',c.address,c.id],['Szerződés',cTitle(c),c.id],['Biztosító',c.insurer,c.id],['Gépjármű',c.vehicle,c.id],['Gyermek',d.childName,c.id]); });
   return F.filter(f=>f[1]);
 }
@@ -3965,6 +3981,12 @@ function clMatch(h,q){
   const whole=nrmC(q), hit=F.find(f=>nrmC(f[1]).includes(whole))||F.find(f=>nrmC(f[1]).includes(nrmC(toks[0])));
   return {ok:true,hit};
 }
+function portalLine(h){
+  const c=h.consent, l=h.lastLogin||(c&&c.at);
+  return c?`<div class="uportal on">${svg('check','stroke-width="3"')}<span>Belépett a portálra${l?` · utoljára ${fullDate(l)}`:''}</span><span>ÁSZF és nyilatkozat elfogadva: <b>${fullDate(c.at)} ${timeHM(c.at)}</b></span></div>`
+    :`<div class="uportal">${svg('user')}<span>Még nem lépett be a portálra, az ÁSZF-et nem fogadta el.</span></div>`;
+}
+function portalChip(h){ const c=h.consent; return c?`<span class="upt on" title="Belépett a portálra · ÁSZF elfogadva: ${fullDate(c.at)}">${svg('check','stroke-width="3"')}Portál · ${fullDate(c.at)}</span>`:`<span class="upt" title="Még nem lépett be, az ÁSZF-et nem fogadta el">Nem lépett be</span>`; }
 function starsHTML(h){ const n=h.stars||0; return `<span class="ustars" title="Potenciál (csak te látod)">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=n?'on':''}" data-star="${h.id}:${i}" aria-label="${i} csillag">★</button>`).join('')}</span>`; }
 function acRow(c,h){
   const t=T(c.type), f=FREQ[c.freq]||FREQ.eves, a=nextAnn(c), o=isOpen('ac:'+c.id)||(CLQ&&window.CLHITC===c.id&&(S.open||{})['ac:'+c.id]!==false), d=c.details||{}, hd=holderOf(h,c.holder)||{};
@@ -3992,9 +4014,10 @@ function clBody(h){
     const po=isOpen('pd:'+x.id), co=x.kind==='company';
     const rows=co?[['Székhely',x.seat],['Adószám',x.taxNo],['Cégjegyzékszám',x.regNo],['Kapcsolattartó',x.contact],['Telefon',fmtPhone(x.phone)],['E-mail',x.email]]
       :[['Születési hely, idő',[x.birthPlace,x.birthDate?fullDate(x.birthDate)+(ageAt(x.birthDate)!=null?` (${ageAt(x.birthDate)} éves)`:''):''].filter(Boolean).join(', ')],['Anyja neve',x.mother],['Lakcím',x.address],['Gyermek(ek)',kidsText(x)],['Telefon',fmtPhone(x.phone)],['E-mail',x.email]];
-    const cons=h.holders[0]&&h.holders[0].id===x.id?(h.consent?`Elfogadva: ${fullDate(h.consent.at)}`:'Még nem fogadta el'):null;
-    if(cons) rows.push(['Nyilatkozat',cons]);
-    const pd=po?`<div class="uxpd"><dl class="uxpd-kv">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?'':'na'}">${v?esc(v):(/Gyermek|Anyja/.test(k)?'nem kötelező':'nincs megadva')}</dd></div>`).join('')}</dl><div class="uxpd-acts"><button class="btn" data-hedit="${h.id}:${x.id}">${svg('pen')}Adatok szerkesztése</button><button class="btn ghost" data-client="${h.id}">${svg('idcard')}Teljes adatlap</button></div></div>`:'';
+    if(!co){ const ki=rows.findIndex(r=>r[0]==='Gyermek(ek)'); rows[ki][1]=(x.kids||[]).filter(k=>k.name).map(k=>`${k.name}${k.birth?` (${ageAt(k.birth)!=null&&ageAt(k.birth)>=1?ageAt(k.birth)+' éves':kidAge(k.birth)}, ${fullDate(k.birth)})`:''}`).join(', '); }
+    (x.extra||[]).forEach((e,i)=>rows.push([e.k,e.v,i]));
+    const prim=h.holders[0]&&h.holders[0].id===x.id;
+    const pd=po?`<div class="uxpd">${prim?portalLine(h):''}<dl class="uxpd-kv">${rows.map(([k,v,xi])=>`<div class="${xi!=null?'xtra':''}"><dt>${esc(k)}${xi!=null?`<button class="xdel" data-xdel="${h.id}:${x.id}:${xi}" title="Törlés" aria-label="Törlés">${svg('x')}</button>`:''}</dt><dd class="${v?'':'na'}">${v?esc(v):(/Gyermek|Anyja/.test(k)?'nem kötelező':'nincs megadva')}</dd></div>`).join('')}</dl><div class="uxpd-acts"><button class="btn" data-hedit="${h.id}:${x.id}">${svg('pen')}Adatok szerkesztése</button><button class="btn" data-xadd="${h.id}:${x.id}">${svg('plus')}További adat</button><button class="btn ghost" data-client="${h.id}">${svg('idcard')}Teljes adatlap</button></div></div>`:'';
     return `<div class="uclh"><div class="uclh-h"><button class="uclh-nm ${po?'on':''}" data-pdopen="${x.id}" aria-expanded="${po}" title="Személyes adatok">${miniAv(x,24)}<b>${esc(x.name)}</b>${svg('idcard','class="pdi"')}<span class="fchev">${svg('chev')}</span></button><span>${co?'Cég':'Magánszemély'} · ${cs.length} szerződés</span><button class="btn ghost uclh-add" data-cadd="${h.id}:${x.id}">${svg('plus')}Új szerződés</button></div>${pd}
       ${cs.length?`<div class="uaclist">${cs.map(c=>acRow(c,h)).join('')}</div>`:`<div class="ucl-empty">Még nincs szerződése.</div>`}</div>`; }).join('');
   S.hh=prev; return out;
@@ -4010,10 +4033,10 @@ function clientListHTML(){
     const others=h.holders.filter((x,i)=>i>0).map(x=>x.name), main=h.holders[0]||{};
     const sub=[others.length?'+ '+others.join(', '):'',fmtPhone(main.phone),main.email].filter(Boolean).join(' · ');
     const hit=CLQ&&m.hit&&m.hit[0]!=='Név'?`<em class="ucl-hit">${esc(m.hit[0])}: <mark>${esc(m.hit[1])}</mark></em>`:'';
-    const badges=[un?`<span class="ucb un" title="Olvasatlan üzenet">${svg('chat')}${un}</span>`:'',rv?`<span class="ucb" title="Felülvizsgálatot kért">${svg('search')}${rv}</span>`:'',ch?`<span class="ucb" title="Módosított">${svg('pen')}${ch}</span>`:'',!h.consent?`<span class="ucb w" title="Nyilatkozat függőben">${svg('doc')}</span>`:''].join('');
+    const badges=[un?`<span class="ucb un" title="Olvasatlan üzenet">${svg('chat')}${un}</span>`:'',rv?`<span class="ucb" title="Felülvizsgálatot kért">${svg('search')}${rv}</span>`:'',ch?`<span class="ucb" title="Módosított">${svg('pen')}${ch}</span>`:'',''].join('');
     return `<div class="ucl ${o?'open':''}" id="ucl-${h.id}">
       <div class="ucl-h" data-clopen="${h.id}" role="button" tabindex="0" aria-expanded="${!!o}"><span class="fchev">${svg('chev')}</span>${miniAv(main,36)}
-        <div class="ucl-id"><div class="ucl-nm"><b>${esc(h.name)}</b>${starsHTML(h)}</div><span>${esc(sub)}</span>${hit}</div>
+        <div class="ucl-id"><div class="ucl-nm"><b>${esc(h.name)}</b>${starsHTML(h)}${portalChip(h)}</div><span>${esc(sub)}</span>${hit}</div>
         <div class="ucl-c"><span>Szerződés</span><b>${cs.length}</b></div>
         <div class="ucl-c fee"><span>Éves díj</span><b>${fmtSums(sum)}</b></div>
         <div class="ucl-b">${badges}</div>
@@ -4964,7 +4987,7 @@ async function makePDF(){
 // ---------- események ----------
 const C_ = id => S.contracts.find(c=>c.id===id);
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-role],[data-act],[data-sel],[data-selall],[data-chatwith],[data-lf],[data-sideholder],[data-hchip],[data-gs],[data-cmode],[data-ccur],[data-kid],[data-kidadd],[data-kiddel],[data-kidg],[data-kidborn],[data-cgoal],[data-ctage],[data-cpay],[data-chold],[data-cscen],[data-gap],[data-hidegap],[data-tg],[data-notify],[data-feenote],[data-fund],[data-det],[data-edit],[data-edit-holder],[data-face],[data-hreq],[data-creview],[data-review-done],[data-seen],[data-open],[data-quick],[data-view],[data-inslogo],[data-inslogo-x],[data-close],[data-scrim],[data-exp],[data-holder],[data-cd],[data-dscrim],[data-showholder],[data-panel],[data-openc],[data-stat],[data-client],[data-cscrim],[data-home],[data-fold],[data-star],[data-clopen],[data-acopen],[data-cadd],[data-cedit],[data-cdel],[data-clsort],[data-oopen],[data-pdopen],[data-hedit]');
+  const t=e.target.closest('[data-go],[data-role],[data-act],[data-sel],[data-selall],[data-chatwith],[data-lf],[data-sideholder],[data-hchip],[data-gs],[data-cmode],[data-ccur],[data-kid],[data-kidadd],[data-kiddel],[data-kidg],[data-kidborn],[data-cgoal],[data-ctage],[data-cpay],[data-chold],[data-cscen],[data-gap],[data-hidegap],[data-tg],[data-notify],[data-feenote],[data-fund],[data-det],[data-edit],[data-edit-holder],[data-face],[data-hreq],[data-creview],[data-review-done],[data-seen],[data-open],[data-quick],[data-view],[data-inslogo],[data-inslogo-x],[data-close],[data-scrim],[data-exp],[data-holder],[data-cd],[data-dscrim],[data-showholder],[data-panel],[data-openc],[data-stat],[data-client],[data-cscrim],[data-home],[data-fold],[data-star],[data-clopen],[data-acopen],[data-cadd],[data-cedit],[data-cdel],[data-clsort],[data-oopen],[data-pdopen],[data-hedit],[data-xadd],[data-xdel]');
   if(!t) return;
   if(t.hasAttribute('data-scrim')){ if(e.target===t) closeModal(); return; }
   if(t.hasAttribute('data-cscrim')){ if(e.target===t){ CLIENT=null; render(); } return; }
@@ -5020,6 +5043,10 @@ document.addEventListener('click',e=>{
   if(ds.star){ const [id,n]=ds.star.split(':'), h=HH(id); h.stars=(h.stars===+n)?0:+n; save(); render(); return; }
   if(ds.clopen){ S.open ||= {}; const el=document.getElementById('ucl-'+ds.clopen); S.open['cl:'+ds.clopen]=!(el&&el.classList.contains('open')); save(); render(); return; }
   if(ds.pdopen){ S.open ||= {}; const k='pd:'+ds.pdopen; S.open[k]=!S.open[k]; save(); render(); return; }
+  if(ds.xadd){ const [hid,pid]=ds.xadd.split(':'), x=holderOf(HH(hid),pid);
+    modal('További adat',`<div class="field"><label>Megnevezés</label><input id="x-k" list="x-sugg" placeholder="pl. Személyi igazolvány lejárata"><datalist id="x-sugg">${['Foglalkozás','Munkahely','Házastárs neve','Születésnap emlékeztető','Hobbi','Személyi igazolvány lejárata','Bankszámlavezető bank','Ajánló','Megjegyzés'].map(v=>`<option value="${v}">`).join('')}</datalist></div><div class="field"><label>Érték</label><input id="x-v"></div><div class="hint">Csak te látod, az ügyfél portálján nem jelenik meg.</div>`,`<button class="btn" data-close>Mégse</button><button class="btn primary" id="x-save">${svg('check')}Mentés</button>`,m=>{ const k=m.querySelector('#x-k'); k.focus(); m.querySelector('#x-save').onclick=()=>{ const kk=k.value.trim(), vv=m.querySelector('#x-v').value.trim(); if(!kk||!vv){ (kk?m.querySelector('#x-v'):k).focus(); return; } (x.extra ||= []).push({k:kk,v:vv}); save(); closeModal(); render(); toast('💾','Adat hozzáadva.'); }; });
+    return; }
+  if(ds.xdel){ const [hid,pid,i]=ds.xdel.split(':'), x=holderOf(HH(hid),pid); x.extra.splice(+i,1); save(); render(); return; }
   if(ds.hedit){ const [hid,pid]=ds.hedit.split(':'); S.hh=hid; holderForm(pid); return; }
   if(ds.acopen){ S.open ||= {}; const k='ac:'+ds.acopen, el=document.getElementById('uac-'+ds.acopen); S.open[k]=!(el&&el.classList.contains('open')); save(); render(); return; }
   if(ds.oopen){ S.open ||= {}; S.open[ds.oopen]=!S.open[ds.oopen]; save(); render(); return; }
@@ -5207,7 +5234,7 @@ function renderAuth(){
   const f=root.querySelector('input:not([type=checkbox])'); if(f&&innerWidth>760) setTimeout(()=>f.focus(),30);
   root.scrollTop=0;
 }
-function authDone(){ S.auth.in=true; AUTHV='login'; save(); document.getElementById('auth-root').dataset.k=''; render(); scrollTo(0,0); const hh=curHH(); if(S.role!=='client'||hh.consent) toast('👋',`Szia, ${hh.nick||givenName(hh.holders[0].name)}!`); }
+function authDone(){ S.auth.in=true; if(S.role==='client') curHH().lastLogin=Date.now(); AUTHV='login'; save(); document.getElementById('auth-root').dataset.k=''; render(); scrollTo(0,0); const hh=curHH(); if(S.role!=='client'||hh.consent) toast('👋',`Szia, ${hh.nick||givenName(hh.holders[0].name)}!`); }
 function acceptConsent(mkt){
   const hh=curHH(), now=Date.now();
   hh.consent={v:CONSENT_V,at:now,marketing:mkt?1:0};
