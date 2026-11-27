@@ -2737,6 +2737,25 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .ucl-tools .foldall{display:none}
 }
 @media (max-width:760px){ .ucl-nm{flex-wrap:wrap;row-gap:0} .ucl-nm b{max-width:100%} .ustars button{font-size:12px} .ucl-acts{align-self:start} }
+
+/* személyes adatok a tanácsadói listában */
+.uclh-nm{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:transparent;border-radius:9px;padding:3px 8px 3px 3px;font:inherit;color:var(--ink);cursor:pointer}
+.uclh-nm b{font-size:13px;font-weight:700}
+.uclh-nm .pdi{width:14px;height:14px;color:var(--teal-ink)}
+.uclh-nm .fchev{transform:rotate(-90deg);color:var(--ink-3)}
+.uclh-nm.on .fchev{transform:none}
+.uclh-nm:hover,.uclh-nm.on{border-color:#A9D9DC;background:var(--surface)}
+.uclh-nm:hover b{color:var(--teal-ink)}
+.uxpd{background:var(--surface);border:1px solid #A9D9DC;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.uxpd-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;margin:0}
+.uxpd-kv dt{font-size:10px;color:var(--ink-3)}
+.uxpd-kv dd{margin:0;font-size:12.5px;font-weight:600;overflow-wrap:anywhere}
+.uxpd-kv dd.na{font-weight:400;color:var(--ink-3);font-style:italic}
+.uxpd-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.uxpd-acts .btn{height:32px;font-size:12px}
+@media (max-width:1100px){ .uxpd-kv{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){ .uxpd-kv{grid-template-columns:1fr 1fr} .uclh-h{flex-wrap:wrap} .uclh-add{margin-left:auto} }
+@media (max-width:760px){ .uxpd-acts{display:grid;grid-template-columns:1fr 1fr} .uxpd-acts .btn{justify-content:center;height:38px} }
 </style>
 </head>
 <body>
@@ -3970,7 +3989,13 @@ function acRow(c,h){
 function clBody(h){
   const prev=S.hh; S.hh=h.id;
   const out=h.holders.map(x=>{ const cs=hhContracts(h).filter(c=>c.holder===x.id);
-    return `<div class="uclh"><div class="uclh-h">${miniAv(x,24)}<b>${esc(x.name)}</b><span>${x.kind==='company'?'Cég':'Magánszemély'} · ${cs.length} szerződés</span><button class="btn ghost uclh-add" data-cadd="${h.id}:${x.id}">${svg('plus')}Új szerződés</button></div>
+    const po=isOpen('pd:'+x.id), co=x.kind==='company';
+    const rows=co?[['Székhely',x.seat],['Adószám',x.taxNo],['Cégjegyzékszám',x.regNo],['Kapcsolattartó',x.contact],['Telefon',fmtPhone(x.phone)],['E-mail',x.email]]
+      :[['Születési hely, idő',[x.birthPlace,x.birthDate?fullDate(x.birthDate)+(ageAt(x.birthDate)!=null?` (${ageAt(x.birthDate)} éves)`:''):''].filter(Boolean).join(', ')],['Anyja neve',x.mother],['Lakcím',x.address],['Gyermek(ek)',kidsText(x)],['Telefon',fmtPhone(x.phone)],['E-mail',x.email]];
+    const cons=h.holders[0]&&h.holders[0].id===x.id?(h.consent?`Elfogadva: ${fullDate(h.consent.at)}`:'Még nem fogadta el'):null;
+    if(cons) rows.push(['Nyilatkozat',cons]);
+    const pd=po?`<div class="uxpd"><dl class="uxpd-kv">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?'':'na'}">${v?esc(v):(/Gyermek|Anyja/.test(k)?'nem kötelező':'nincs megadva')}</dd></div>`).join('')}</dl><div class="uxpd-acts"><button class="btn" data-hedit="${h.id}:${x.id}">${svg('pen')}Adatok szerkesztése</button><button class="btn ghost" data-client="${h.id}">${svg('idcard')}Teljes adatlap</button></div></div>`:'';
+    return `<div class="uclh"><div class="uclh-h"><button class="uclh-nm ${po?'on':''}" data-pdopen="${x.id}" aria-expanded="${po}" title="Személyes adatok">${miniAv(x,24)}<b>${esc(x.name)}</b>${svg('idcard','class="pdi"')}<span class="fchev">${svg('chev')}</span></button><span>${co?'Cég':'Magánszemély'} · ${cs.length} szerződés</span><button class="btn ghost uclh-add" data-cadd="${h.id}:${x.id}">${svg('plus')}Új szerződés</button></div>${pd}
       ${cs.length?`<div class="uaclist">${cs.map(c=>acRow(c,h)).join('')}</div>`:`<div class="ucl-empty">Még nincs szerződése.</div>`}</div>`; }).join('');
   S.hh=prev; return out;
 }
@@ -4939,7 +4964,7 @@ async function makePDF(){
 // ---------- események ----------
 const C_ = id => S.contracts.find(c=>c.id===id);
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-go],[data-role],[data-act],[data-sel],[data-selall],[data-chatwith],[data-lf],[data-sideholder],[data-hchip],[data-gs],[data-cmode],[data-ccur],[data-kid],[data-kidadd],[data-kiddel],[data-kidg],[data-kidborn],[data-cgoal],[data-ctage],[data-cpay],[data-chold],[data-cscen],[data-gap],[data-hidegap],[data-tg],[data-notify],[data-feenote],[data-fund],[data-det],[data-edit],[data-edit-holder],[data-face],[data-hreq],[data-creview],[data-review-done],[data-seen],[data-open],[data-quick],[data-view],[data-inslogo],[data-inslogo-x],[data-close],[data-scrim],[data-exp],[data-holder],[data-cd],[data-dscrim],[data-showholder],[data-panel],[data-openc],[data-stat],[data-client],[data-cscrim],[data-home],[data-fold],[data-star],[data-clopen],[data-acopen],[data-cadd],[data-cedit],[data-cdel],[data-clsort],[data-oopen]');
+  const t=e.target.closest('[data-go],[data-role],[data-act],[data-sel],[data-selall],[data-chatwith],[data-lf],[data-sideholder],[data-hchip],[data-gs],[data-cmode],[data-ccur],[data-kid],[data-kidadd],[data-kiddel],[data-kidg],[data-kidborn],[data-cgoal],[data-ctage],[data-cpay],[data-chold],[data-cscen],[data-gap],[data-hidegap],[data-tg],[data-notify],[data-feenote],[data-fund],[data-det],[data-edit],[data-edit-holder],[data-face],[data-hreq],[data-creview],[data-review-done],[data-seen],[data-open],[data-quick],[data-view],[data-inslogo],[data-inslogo-x],[data-close],[data-scrim],[data-exp],[data-holder],[data-cd],[data-dscrim],[data-showholder],[data-panel],[data-openc],[data-stat],[data-client],[data-cscrim],[data-home],[data-fold],[data-star],[data-clopen],[data-acopen],[data-cadd],[data-cedit],[data-cdel],[data-clsort],[data-oopen],[data-pdopen],[data-hedit]');
   if(!t) return;
   if(t.hasAttribute('data-scrim')){ if(e.target===t) closeModal(); return; }
   if(t.hasAttribute('data-cscrim')){ if(e.target===t){ CLIENT=null; render(); } return; }
@@ -4994,6 +5019,8 @@ document.addEventListener('click',e=>{
     if(kind==='review') requestReview(cs,holderOf(hh,hid).name); else setNotifyAll(cs); return; }
   if(ds.star){ const [id,n]=ds.star.split(':'), h=HH(id); h.stars=(h.stars===+n)?0:+n; save(); render(); return; }
   if(ds.clopen){ S.open ||= {}; const el=document.getElementById('ucl-'+ds.clopen); S.open['cl:'+ds.clopen]=!(el&&el.classList.contains('open')); save(); render(); return; }
+  if(ds.pdopen){ S.open ||= {}; const k='pd:'+ds.pdopen; S.open[k]=!S.open[k]; save(); render(); return; }
+  if(ds.hedit){ const [hid,pid]=ds.hedit.split(':'); S.hh=hid; holderForm(pid); return; }
   if(ds.acopen){ S.open ||= {}; const k='ac:'+ds.acopen, el=document.getElementById('uac-'+ds.acopen); S.open[k]=!(el&&el.classList.contains('open')); save(); render(); return; }
   if(ds.oopen){ S.open ||= {}; S.open[ds.oopen]=!S.open[ds.oopen]; save(); render(); return; }
   if(ds.clsort){ CLSORT=ds.clsort; render(); return; }
