@@ -2610,6 +2610,28 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .rep-sig .ph{width:112px !important;height:112px !important;box-shadow:0 0 0 4px #fff,0 0 0 5.5px #50C3C8 !important}
 .rep-sig .ct{grid-template-columns:.8fr 1.2fr !important}
 .rep-sig .ct span{white-space:nowrap}
+
+/* ===== v39 ===== */
+/* kalkulátor a menüben: finom keret */
+.nav-hi{border:1px solid #BFE3E5 !important;background:linear-gradient(135deg,var(--teal-soft),transparent 80%) !important;margin:4px 0 !important}
+.nav-hi:hover{border-color:#8FD0D4 !important}
+.nav-hi.active{border-color:#2E9EA3 !important;background:var(--teal-soft) !important}
+:root[data-theme="dark"] .nav-hi{border-color:#2A4A4C !important}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .nav-hi{border-color:#2A4A4C !important} }
+/* ajánló sor a köszönés alatt: kicsi, elegáns */
+.pitch{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid #2E9B6C;border-radius:12px;padding:9px 10px 9px 14px;margin:10px 0 0}
+.pt-ic{font-size:17px;flex:none}
+.pt-t{flex:1;min-width:0;margin:0;font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.pt-t b{color:var(--ink);font-weight:700}
+.pt-go{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;background:#2E9B6C;color:#fff;font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 14px -10px rgba(46,155,108,.9)}
+.pt-go svg{width:14px;height:14px}
+.pt-go:hover{filter:brightness(1.06)}
+@media (max-width:760px){
+  .pitch{flex-wrap:wrap;padding:11px 12px;gap:8px 10px}
+  .pt-t{flex-basis:calc(100% - 30px)}
+  .pt-go{width:100%;justify-content:center;padding:10px 12px}
+}
+@media (max-width:760px){ .pitch{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;padding:10px 12px} .pt-ic{font-size:15px;margin-top:1px} .pt-t{font-size:12.5px} .pt-go{grid-column:1 / -1;padding:9px 12px;font-size:12.5px} }
 </style>
 </head>
 <body>
@@ -3390,7 +3412,7 @@ function coverPanel(hh,all,mini){
   if(!all.length) return `<div class="sec-title"><h2>Védőhálód</h2></div><div class="cover welcome"><div class="wl-ic">${['🚗','🏡','❤️','🌱','🎈','💼'].map(e=>`<span>${e}</span>`).join('')}</div><h3>Üdv a portálodon! 🎉</h3><p>Vidd fel egyesével a szerződéseidet: autó, otthon, élet, megtakarítás. Ahogy haladsz, itt szépen összeáll a teljes kép, és mindig tudni fogod, mi hol van.</p><button class="btn primary" data-act="add-contract">${svg('plus')}Első szerződés felvitele</button></div>`;
   return `<div class="cover2 ${mini?'mini':'full'}"><div class="cv2-head">${svg('shield')}<div><b>Védőhálód</b><span>Ami már megvan, és ami még hiányozhat</span></div>${mini?`<button class="cv2-more" data-go="profile">Részletek ${svg('arrR')}</button>`:''}</div>${rows}</div>`;
 }
-const TIPS=['A legjobb időpont a félretételre tegnap volt. A második legjobb ma. 🌱','Minden szerződés, amit itt rendben tartasz, egy gonddal kevesebb a jövőben. ✨','Egy jó biztosítás olyan, mint az esernyő: akkor értékeled igazán, amikor esik. ☂️','A pénzügyi nyugalom nem szerencse, hanem jó döntések sorozata. És te jó úton jársz. 💚','Tudtad? A nyugdíjbiztosításnál az állam minden évben visszaad a befizetésed 20%-ából. 🎁','Kis lépések, nagy eredmények: már az is számít, hogy rendszerezed a szerződéseidet. 🙌','A családod biztonsága a legjobb befektetés. 🏡','Ma is tettél valamit a jövődért. Ez megérdemel egy mosolyt. 😊'];
+const TIPS=['A legjobb időpont a félretételre tegnap volt. A második legjobb ma. 🌱','Minden szerződés, amit itt rendben tartasz, egy gonddal kevesebb a jövőben. ✨','Egy jó biztosítás olyan, mint az esernyő: akkor értékeled igazán, amikor esik. ☂️','A pénzügyi nyugalom nem szerencse, hanem jó döntések sorozata. És te jó úton jársz. 💚','Tudtad? A nyugdíjbiztosításnál az állam minden évben visszaad a befizetésed 20%-ából, évente legfeljebb 130 000 Ft-ot. 🎁','Kis lépések, nagy eredmények: már az is számít, hogy rendszerezed a szerződéseidet. 🙌','A családod biztonsága a legjobb befektetés. 🏡','Ma is tettél valamit a jövődért. Ez megérdemel egy mosolyt. 😊','A kamatos kamat a türelmeseknek dolgozik. Minden év, amit nyersz, többet ér, mint gondolnád. ⏳','Költöztél, autót cseréltél, bővült a család? Szólj, és együtt átnézzük, minden rendben van-e. 📞','Egy rendezett pénzügyi kép fél siker. A másik felét közösen intézzük. 🤝','Az évforduló nem teher, hanem lehetőség: ilyenkor lehet jobb feltételeket keresni. 📅','A nyugdíjas éveid most kezdődnek, minden havi félretétellel. 🌿','Nem kell mindent egyszerre megoldani. Elég, ha ma egy lépéssel közelebb vagy. 👣','Egy jól megválasztott lakásbiztosítás a váratlan napokon is nyugodt alvást ad. 🛏️','A biztonság nem drága. A hiánya az. 🛡️','Az idő a legnagyobb szövetségesed a megtakarításban. Használd ki! ⌛','A gyermeked jövője nem a véletlenen múlik, hanem a mai döntéseiden. 🎈','Ha valami nem egyértelmű egy szerződésben, kérdezz bátran. Ezért vagyok. 💬','A pénz nem boldogít, de a pénzügyi biztonság sokat segít a nyugodt mindennapokban. 🍀','Egy életbiztosítás nem rólad szól, hanem azokról, akiket szeretsz. ❤️','Tudtad? A megtakarítás első éveiben a számlaérték lassabban nő. Ez természetes, utána gyorsul. 📈','Az a jó terv, amelyiket tényleg végig is viszed. A kicsi, de rendszeres félretétel győz. 🏁','Egy céges tartalék nyugalmat ad a nehezebb hónapokban is. 🏢','Érdemes évente egyszer ránézni minden szerződésre. Ehhez itt minden kéznél van. 🔎','A felkészült ember nem fél a holnaptól. 🌅','Jól csinálod! Aki ide belép, az már foglalkozik a jövőjével. 👏','A legjobb tanácsot a saját élethelyzeted adja. Meséld el, és megnézzük együtt. 🧭','Egy jó casco nem luxus, hanem nyugalom minden kanyarban. 🚗','Ma egy kávé árát félreteszed, holnap egy álmod válik valóra. ☕','A pénzügyi tudatosság nem bonyolult: átlátni, tervezni, kitartani. 📋','A jövőbeli éned hálás lesz a mai döntésedért. 🙏','Minden nagy összeg kis befizetésekből áll össze. 🧱','A nyugalom akkor a legértékesebb, amikor a legnagyobb szükség van rá. 🕊️','Gondoltál már arra, mennyi kellene havonta a nyugdíjas éveidhez? A kalkulátor segít. 🧮','Jó érzés tudni, hogy minden papír egy helyen van, ugye? 🗂️','A szokásaid építik a jövődet. Egy jó pénzügyi szokás évtizedekig dolgozik érted. 🔁','Nem a tökéletes időpontra kell várni, hanem el kell kezdeni. 🚀','A családi biztonság csapatmunka. Én is a csapatod része vagyok. 🤗','Szép napot! Ha bármi eszedbe jut a szerződéseidről, egy üzenet és itt vagyok. 🌞'];
 function contactBar(hh,all){
   const a=S.advisor, unr=unread('client',hh.id), anyRev=all.some(c=>c.review);
   return `<div class="cbar"><div class="cbar-who">${advisorAv(46)}<div><b>Kérdésed van? Írj nekem!</b><span>${esc(a.name)}, a tanácsadód. Általában pár órán belül válaszolok.</span></div></div>
@@ -3470,6 +3492,37 @@ function savGaps(hh,all){
     if((h.kids||[]).some(k=>k.name)&&!ks.has('child')) out.push({h,k:'child',n:'gyermekjövő program'}); });
   return out;
 }
+function pitchCalc(hh,all){
+  if(hh.savReq) return null;
+  const g=savGaps(hh,all); if(!g.length) return null;
+  const pick=g.find(x=>x.k==='pension')||g.find(x=>x.k==='child')||g[0], h=pick.h, cfg=calcCfg(), r6=(cfg.scen[0]||{r:6}).r/100;
+  if(pick.k==='pension'){
+    const age=ageAt(h.birthDate); if(age==null||age>58) return null;
+    const years=Math.max(5,Math.min(45,65-age)), prod=prodFor(years,'HUF');
+    let m=20000, v=0;
+    for(m=20000;m<=50000;m+=1000){ v=ulSim(prod,m*12,12,years,r6,true).v; if(v>=100e6) break; }
+    if(m>50000){ m=50000; v=ulSim(prod,m*12,12,years,r6,true).v; }
+    const pm=annuity(v,20,cfg.annRate??3);
+    return {k:'pension',h,m,years,v,pm,age};
+  }
+  if(pick.k==='child'){
+    const kid=(h.kids||[]).find(k=>k.name); if(!kid) return null;
+    const kb=kid.birth?ageAt(kid.birth):0, years=Math.max(5,18-(kb||0)), m=20000, v=ulSim(prodFor(years,'HUF'),m*12,12,years,r6,false).v;
+    return {k:'child',h,kid,m,years,v};
+  }
+  const years=10, m=150000, v=ulSim(prodFor(years,'HUF'),m*12,12,years,r6,false).v;
+  return {k:'corp',h,m,years,v};
+}
+const mFt = v => v>=1e6 ? `${fmtNum(Math.round(v/1e5)/10,1)} millió Ft` : fmtC(Math.round(v/1000)*1000,'HUF');
+function pitchHTML(hh,all){
+  const P=pitchCalc(hh,all); if(!P) return '';
+  const nm=P.h.kind==='company'?P.h.name:givenName(P.h.name);
+  let txt;
+  if(P.k==='pension') txt=`<b>Tudtad?</b> Ha havi <b>${fmtC(P.m,'HUF')}</b>-ot félreteszel, 65 éves korodra kb. <b>${mFt(P.v)}</b> lehet belőle: ez 85 éves korodig havi <b>${mFt(P.pm)}</b> kiegészítés. Ne mondj le róla!`;
+  else if(P.k==='child') txt=`<b>Tudtad?</b> Havi <b>${fmtC(P.m,'HUF')}</b>-ból ${esc(P.kid.name)} 18 éves korára kb. <b>${mFt(P.v)}</b> gyűlhet össze, szép indulás az életbe.`;
+  else txt=`<b>Tudtad?</b> A ${esc(nm)} havi <b>${fmtC(P.m,'HUF')}</b>-tal 10 év alatt kb. <b>${mFt(P.v)}</b> tartalékot építhet.`;
+  return `<div class="pitch"><span class="pt-ic">${P.k==='pension'?'🌱':P.k==='child'?'🎈':'📈'}</span><p class="pt-t">${txt}</p><button class="pt-go" data-act="pitch"><span>Megnézem a kalkulációm</span>${svg('arrR')}</button></div>`;
+}
 function savingsNudge(hh,all){
   const g=savGaps(hh,all); if(!g.length) return '';
   const list=g.map(x=>x.n), txt=list.length>1?list.slice(0,-1).join(', ')+' és '+list[list.length-1]:list[0];
@@ -3499,7 +3552,7 @@ function pageContracts(){
   const multi=hh.holders.length>1;
   return `
     <div class="page-head"><div><h1>${S.role==='client'?`Szia, ${esc(first)}! <span class="wave">👋</span> <button class="icon-btn nickedit" data-act="edit-nick" title="Hogyan szólítsunk?" aria-label="Megszólítás szerkesztése">${svg('pen')}</button>`:esc(hh.name)}</h1><p class="sub">Minden biztosításod egy helyen.</p></div>${S.role==='client'?`<button class="capbtn" data-act="tip" aria-label="Napi üzeneted"><span class="cap"><span class="cap-in">🍀</span></span><span class="cap-t"><b>Napi üzeneted</b><em>Pattintsd fel!</em></span></button>`:''}</div>
-    ${S.role==='client'?savingsNudge(hh,all):''}
+    ${S.role==='client'?pitchHTML(hh,all):''}
     ${foldHead('s:data',S.role==='client'?(multi?'Adataim és cégem':'Adataim'):'Ügyfél adatai',`<button class="fsec-link" data-go="profile">Profil ${svg('arrR')}</button>`)}
     ${isFold('s:data')?'':myDataHTML(hh,all)}
     ${foldHead('s:cover','Védőháló',`<span class="fsec-note">ami megvan, és ami hiányozhat</span>`)}
@@ -4782,6 +4835,7 @@ document.addEventListener('click',e=>{
   if(ds.hchip){ S.holder=ds.hchip; save(); render(); const g=document.getElementById('c-list-top'); if(g) g.scrollIntoView({behavior:'smooth',block:'start'}); return; }
   if(ds.holder){ S.holder=(ds.holder!=='all'&&S.holder===ds.holder)?'all':ds.holder; save(); render(); return; }
   const a=ds.act;
+  if(a==='pitch'){ const hh=curHH(), P=pitchCalc(hh,hhContracts(hh)); if(!P) return; Object.assign(CALC,{mode:P.k,cur:'HUF',scen:0,monthly:P.m,years:P.years,payYears:20,msg:''}); if(P.k==='pension') CALC.holderId=P.h.id; if(P.k==='child'){ const ks=calcKids(); let ix=ks.findIndex(k=>k.name===P.kid.name); if(ix<0){ ks.push({name:P.kid.name,gender:'',born:true,date:P.kid.birth||'',goal:'eletkezdes',age:18}); ix=ks.length-1; } CALC.kidSel=ix; } CALC_SENT=false; S.page='calc'; save(); render(); scrollTo(0,0); return; }
   if(a==='sav-req'){ const hh=curHH(), g=savGaps(hh,hhContracts(hh)); hh.savReq=Date.now(); postMsg(`🌱 Szia Bence! Szeretném, ha megnéznéd a megtakarítási lehetőségeimet: ${g.map(x=>x.n).join(', ')}. Kérlek, keress meg!`); save(); render(); toast('🌱','Elküldtük Bencének, hamarosan jelentkezik!'); return; }
   if(a==='advb-send'){ const ta=document.getElementById('advb-msg'), v=(ta&&ta.value||'').trim(); if(!v){ ta&&ta.focus(); return; } postMsg(v); save(); render(); toast('💬','Üzenet elküldve Bencének.'); return; }
   if(a==='advb-ann'){ const hh=curHH(); if(hh.annReq&&Date.now()-hh.annReq<7*864e5){ toast('👍','Már kérted, Bence hamarosan jelentkezik.'); return; } hh.annReq=Date.now(); postMsg('📅 Szia Bence! Szeretnék egy évfordulós felülvizsgálatot a szerződéseimről. Mikor lenne alkalmas?'); save(); render(); toast('📅','Kérés elküldve, Bence jelentkezik!'); return; }
@@ -4814,13 +4868,13 @@ document.addEventListener('click',e=>{
   else if(a==='req-review'){ const hh=curHH(), cs=hhContracts(hh); if(!cs.length){ S.page='chat'; save(); render(); const ta=document.getElementById('msg'); if(ta){ ta.value='Szia Bence! Szeretném, ha átnéznéd a biztosításaimat.'; ta.focus(); } return; } requestReview(cs,'az összes'); const b=document.querySelector('[data-act=req-review]'); if(b){ const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+10); } }
   else if(a==='praise'){ for(let i=0;i<5;i++) setTimeout(()=>burst(innerWidth*(.15+.17*i),innerHeight*.3+Math.random()*80),i*120); toast('🏆','Le a kalappal! Ilyen rendezett pénzügyekkel kevesen büszkélkedhetnek.'); }
   else if(a==='req-talk'){ S.page='chat'; save(); render(); const ta=document.getElementById('msg'); if(ta){ ta.value='Szia Bence! Szeretnék egy évfordulós átbeszélést a szerződéseimről. Mikor lenne alkalmas?'; ta.focus(); } }
-  else if(a==='tip'){ const tip=TIPS[Math.floor(Math.random()*TIPS.length)]; const b=document.querySelector('.capbtn')||document.querySelector('[data-act=tip]'); if(b&&b.classList.contains('capbtn')){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } if(b){ const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); } modal('🍀 Napi üzeneted',`<div class="tipcard"><p class="tiptext">${esc(tip)}</p><div class="tipsig">${advisorAv(26)}<span>${esc(S.advisor.name)}</span></div></div>`,`<button class="btn" data-act="tip">Még egyet</button><button class="btn primary" data-close>Köszönöm</button>`); }
+  else if(a==='tip'){ window.TIPBAG ||= []; if(!TIPBAG.length){ TIPBAG=TIPS.map((_,i)=>i).sort(()=>Math.random()-.5); } const tip=TIPS[TIPBAG.pop()]; const b=document.querySelector('.capbtn')||document.querySelector('[data-act=tip]'); if(b&&b.classList.contains('capbtn')){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } if(b){ const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2); } modal('🍀 Napi üzeneted',`<div class="tipcard"><p class="tiptext">${esc(tip)}</p><div class="tipsig">${advisorAv(26)}<span>${esc(S.advisor.name)}</span></div></div>`,`<button class="btn" data-act="tip">Még egyet</button><button class="btn primary" data-close>Köszönöm</button>`); }
   else if(a==='chat-back'){ CHATLIST=true; render(); }
   else if(a==='edit-nick'){ const hh=curHH(); modal('Hogyan szólítsunk?',`<div class="field"><label>Megszólítás</label><input id="nk" value="${esc(hh.nick||givenName(hh.holders[0].name))}" placeholder="pl. Bence"></div><div class="hint">Így köszönünk neked a portálon.</div>`,`<button class="btn" data-close>Mégse</button><button class="btn primary" id="nk-ok">${svg('check')}Mentés</button>`,m=>{const i=m.querySelector('#nk'); i.focus(); i.select(); m.querySelector('#nk-ok').onclick=()=>{ hh.nick=i.value.trim(); save(); closeModal(); render(); toast('👋',`Szia, ${hh.nick||givenName(hh.holders[0].name)}!`); };}); }
   else if(a==='undo') undo();
   else if(a==='redo') redo();
   else if(a==='savenow'){ save(); toast('💾',`Minden elmentve, ${timeHM(Date.now())}`); }
-  else if(a==='calc-send'){ const ta=document.getElementById('c-talkmsg'); const m=(ta&&ta.value.trim())||calcTalkMsg(); postMsg(m,'client'); CALC_SENT=true; CALC.msg=''; save(); const cs=document.querySelector('.cshow'); if(cs) cs.outerHTML=calcTalkHTML(); toast('✅','Elmentve és elküldve Bencének.'); }
+  else if(a==='calc-send'){ const ta=document.getElementById('c-talkmsg'); const m=(ta&&ta.value.trim())||calcTalkMsg(); postMsg(m,'client'); curHH().savReq=Date.now(); CALC_SENT=true; CALC.msg=''; save(); const cs=document.querySelector('.cshow'); if(cs) cs.outerHTML=calcTalkHTML(); toast('✅','Elmentve és elküldve Bencének.'); }
   else if(a==='calc-talk'){ const M=CALC_MODES[CALC.mode], sc=calcCfg().scen[CALC.scen]; S.page='chat'; save(); render(); const ta=document.getElementById('msg'); if(ta){ ta.value=`Szia Bence! Kipróbáltam a kalkulátort (${M.n}): havi ${fmtC(CALC.monthly,CALC.cur)}, ${CALC.years} év, ${sc.n.toLowerCase()} szcenárió. Átbeszélnénk?`; ta.focus(); } }
   else if(a==='export') exportData();
   else if(a==='import') importData();
