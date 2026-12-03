@@ -2824,6 +2824,51 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .side-foot .side-out{color:var(--ink-2)}
   .side-foot .side-out svg{color:var(--ink-3)}
 }
+
+/* ===== v45: puzzle kódbevitel ===== */
+.otp.pzl{position:relative;gap:14px;margin:8px 0 2px;transition:gap .45s cubic-bezier(.5,0,.2,1),transform .25s}
+.pz{position:relative;flex:none;width:52px;height:60px;transform-origin:50% 50%}
+.pz-s{position:absolute;left:-12px;top:0;width:76px;height:60px;overflow:visible;pointer-events:none;transition:filter .3s}
+.pz-s path{fill:var(--neo-in);stroke:rgba(46,158,163,.30);stroke-width:1.3;transition:fill .35s,stroke .35s}
+.pz .p-bad{display:none}
+.pz.on .pz-s{filter:drop-shadow(4px 4px 6px var(--neo-d)) drop-shadow(-3px -3px 5px var(--neo-l))}
+.pz.on .pz-s path{fill:var(--neo)}
+.pz:focus-within .pz-s path{stroke:#2E9EA3;stroke-width:2}
+.otp.pzl .otp-d{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0;transition:color .3s}
+/* sikeres: egymásba olvadnak, zöld fény */
+.otp.pzl.ok{gap:0}
+.otp.pzl.ok .pz-s path{stroke:transparent}
+.otp.pzl.glow .pz-s path{fill:#2E9B6C;transition:fill .25s}
+.otp.pzl.glow .pz-s{filter:drop-shadow(0 0 12px rgba(46,155,108,.55))}
+.otp.pzl.glow .otp-d{color:#fff !important}
+.pz-ok{position:relative;align-self:center;flex:none;width:30px;height:30px;margin-left:10px;border-radius:50%;background:#fff;color:#2E9B6C;display:grid;place-items:center;z-index:2;transform:scale(0);opacity:0;transition:transform .4s cubic-bezier(.3,1.6,.5,1) .15s,opacity .2s .15s;box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.pz-ok svg{width:18px;height:18px}
+.otp.pzl.glow .pz-ok{transform:scale(1);opacity:1}
+/* hibás: a fülek nem illenek egymásba, összeütköznek és visszapattannak */
+.otp.pzl.bad .pz{transform:translateX(calc((var(--i) - 2.5) * 6px));transition:transform .25s}
+.otp.pzl.bad .p-ok{display:none}
+.otp.pzl.bad .p-bad{display:block}
+.otp.pzl.bad .pz-s path{stroke:rgba(214,148,60,.75)}
+.otp.pzl.bump .pz{animation:pzbump .8s cubic-bezier(.3,.7,.3,1) both}
+@keyframes pzbump{
+  0%{transform:translateX(calc((var(--i) - 2.5) * 6px))}
+  30%{transform:translateX(calc((var(--i) - 2.5) * 4.6px))}
+  42%{transform:translateX(calc((var(--i) - 2.5) * 8px)) rotate(calc((var(--i) - 2.5) * 1.6deg))}
+  58%{transform:translateX(calc((var(--i) - 2.5) * 5px)) rotate(calc((var(--i) - 2.5) * -1deg))}
+  76%{transform:translateX(calc((var(--i) - 2.5) * 6.6px))}
+  100%{transform:translateX(calc((var(--i) - 2.5) * 6px))}}
+.otp-msg{min-height:18px;font-size:12px;font-weight:600;color:var(--ink-3);margin:2px 0 2px}
+.otp-msg.good{color:#2E9B6C}
+.otp-msg.bad{color:#B7791F}
+@media (max-width:760px){
+  .otp.pzl{gap:10px;justify-content:center}
+  .pz{width:44px;height:52px}
+  .pz-s{left:-10.15px;width:64.3px;height:52px}
+  .otp.pzl .otp-d{font-size:20px}
+  .otp.pzl.bad .pz{transform:translateX(calc((var(--i) - 2.5) * 4px))}
+  .pz-ok{position:absolute;right:-4px;top:-12px;margin:0;width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){ .otp.pzl,.pz,.pz-ok{transition:none} .otp.pzl.bump .pz{animation:none} }
 </style>
 </head>
 <body>
@@ -5227,13 +5272,14 @@ function authHTML(){
         <h1>Erősítsd meg,<br>hogy te vagy</h1>
         <p class="auth-sub">Küldtünk egy 6 jegyű kódot ide: <b>${esc(maskMail(em))}</b>. Írd be, és már bent is vagy.</p>
         <form class="auth-form" data-authform="code">
-          <div class="otp" id="otp">${[0,1,2,3,4,5].map(i=>`<input class="otp-d" inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" maxlength="1" aria-label="${i+1}. számjegy">`).join('')}</div>
+          <div class="otp pzl" id="otp">${[0,1,2,3,4,5].map(i=>`<span class="pz" style="--i:${i}">${pzSVG(i)}<input class="otp-d" inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" maxlength="1" aria-label="${i+1}. számjegy"></span>`).join('')}<span class="pz-ok">${svg('check','stroke-width="3"')}</span></div>
+          <div class="otp-msg" id="otp-msg" aria-live="polite"></div>
           <input type="hidden" id="au-code">
           <button class="btn primary auth-go" type="submit">Belépés</button>
         </form>
         <div class="cp-foot"><span>A kód lejár: <b id="otp-t">10:00</b></span><button class="linkbtn" data-auth="resend">Új kódot kérek</button></div>
         <div class="auth-links"><button class="linkbtn subtle" data-auth="login">Vissza a belépéshez</button></div>
-        <p class="auth-proto">Ha az elmúlt 10 percben léptél ki ezen az eszközön, nem kérünk kódot. Prototípus: bármilyen 6 számjegy jó.</p>
+        <p class="auth-proto">Ha az elmúlt 10 percben léptél ki ezen az eszközön, nem kérünk kódot. Prototípus: a helyes kód 246810, bármi más mutatja a „nem illik össze” állapotot.</p>
       </div>
     </div><div class="auth-foot">${esc(S.advisor.legal||'')}</div></div>`;
   if(AUTHV==='forgot') return authShell(`<h1>Elfelejtett jelszó</h1><p class="auth-sub">Semmi gond, ez mindenkivel megesik. Add meg az e-mail címed, és küldünk egy linket, amellyel új jelszót állíthatsz be.</p>
@@ -5313,7 +5359,24 @@ function privacyCard(hh,isC){
 }
 let OTP_T=null, OTP_END=0;
 function otpStart(){ OTP_END=Date.now()+10*60e3; clearInterval(OTP_T); const tick=()=>{ const el=document.getElementById('otp-t'); if(!el){ clearInterval(OTP_T); return; } const r=Math.max(0,OTP_END-Date.now()), m=Math.floor(r/60e3), sec=Math.floor(r%60e3/1000); el.textContent=`${m}:${String(sec).padStart(2,'0')}`; el.classList.toggle('late',r<60e3); }; tick(); OTP_T=setInterval(tick,1000); }
-function otpSync(){ const v=[...document.querySelectorAll('.otp-d')].map(i=>i.value).join(''); const h=document.getElementById('au-code'); if(h) h.value=v; document.querySelectorAll('.otp-d').forEach(i=>i.classList.toggle('on',!!i.value)); return v; }
+const OTP_DEMO='246810';
+function pzPath(L,R,bad){ const W=52,H=60,r=12,m=H/2, kr=bad?6:8, kc=bad?5:7;
+  return `M${r},0 H${W-r} Q${W},0 ${W},${r} V${m-kc} ${R?`A${kr} ${kr} 0 1 1 ${W},${m+kc}`:''} V${H-r} Q${W},${H} ${W-r},${H} H${r} Q0,${H} 0,${H-r} V${m+kc} ${L==='s'?`A${kr} ${kr} 0 1 0 0,${m-kc}`:L==='k'?`A${kr} ${kr} 0 1 1 0,${m-kc}`:''} V${r} Q0,0 ${r},0 Z`; }
+function pzSVG(i){ return `<svg class="pz-s" viewBox="-12 0 76 60" aria-hidden="true"><path class="p-ok" d="${pzPath(i?'s':'',i<5)}"/><path class="p-bad" d="${pzPath(i?'k':'',i<5,1)}"/></svg>`; }
+function otpCheck(){
+  const o=document.getElementById('otp'), msg=document.getElementById('otp-msg'), v=otpSync(); if(!o||o.dataset.busy) return; o.dataset.busy='1';
+  const ins=[...o.querySelectorAll('.otp-d')]; ins.forEach(x=>x.blur());
+  if(v===OTP_DEMO){
+    o.classList.add('ok'); if(msg){ msg.className='otp-msg good'; msg.textContent='Összeillik! Beléptetünk…'; }
+    setTimeout(()=>o.classList.add('glow'),480);
+    setTimeout(()=>{ delete o.dataset.busy; authDone(); },1350);
+  } else {
+    o.classList.add('bad'); if(msg){ msg.className='otp-msg'; msg.textContent=''; }
+    setTimeout(()=>o.classList.add('bump'),260);
+    setTimeout(()=>{ o.classList.remove('bump','bad'); ins.forEach(x=>x.value=''); otpSync(); delete o.dataset.busy; ins[0].focus(); if(msg){ msg.className='otp-msg bad'; msg.textContent='Ez a kód nem illik össze. Nézd meg újra, vagy kérj újat.'; } },1150);
+  }
+}
+function otpSync(){ const v=[...document.querySelectorAll('.otp-d')].map(i=>i.value).join(''); const h=document.getElementById('au-code'); if(h) h.value=v; document.querySelectorAll('.otp-d').forEach(i=>{ i.classList.toggle('on',!!i.value); const pz=i.closest('.pz'); if(pz) pz.classList.toggle('on',!!i.value); }); return v; }
 document.addEventListener('input',e=>{ if(!e.target.classList||!e.target.classList.contains('otp-d')) return; const ins=[...document.querySelectorAll('.otp-d')], i=ins.indexOf(e.target); const d=e.target.value.replace(/\D/g,'');
   if(d.length>1){ d.split('').slice(0,6-i).forEach((c,k)=>ins[i+k].value=c); const n=Math.min(5,i+d.length); ins[n].focus(); } else { e.target.value=d; if(d&&i<5) ins[i+1].focus(); }
   if(otpSync().length===6){ const f=document.querySelector('[data-authform=code]'); if(f) setTimeout(()=>f.requestSubmit(),120); } });
@@ -5328,7 +5391,7 @@ document.addEventListener('submit',e=>{
     AUTHMAIL=m; S.auth.email=m; S.auth.remember=document.getElementById('au-rem').checked;
     const need=!S.auth.lastOut||Date.now()-S.auth.lastOut>10*60e3;
     if(need){ AUTHV='code'; renderAuth(); toast('📩','Elküldtük a kódot e-mailben.'); } else authDone(); return; }
-  if(k==='code'){ otpSync(); if(!/^\d{6}$/.test(v('au-code'))){ toast('🔢','A kód 6 számjegyből áll.'); return; } authDone(); return; }
+  if(k==='code'){ otpSync(); if(!/^\d{6}$/.test(v('au-code'))){ toast('🔢','A kód 6 számjegyből áll.'); return; } otpCheck(); return; }
   if(k==='forgot'){ const m=v('au-mail'); if(!/@/.test(m)){ toast('✍️','Add meg az e-mail címed.'); return; } AUTHMAIL=m; AUTHV='sent'; renderAuth(); return; }
   if(k==='setpw'){ const p=v('au-pw'); if(p.length<8||!/\d/.test(p)||!/[A-ZÁÉÍÓÖŐÚÜŰ]/.test(p)){ toast('🔐','A jelszó legyen legalább 8 karakter, benne szám és nagybetű.'); return; } if(p!==v('au-pw2')){ toast('🙃','A két jelszó nem egyezik.'); return; } S.auth.email=v('au-mail'); S.auth.lastOut=Date.now(); toast('✅','Jelszó elmentve.'); authDone(); return; }
   if(k==='consent'){ if(!document.getElementById('cs-terms').checked||!document.getElementById('cs-data').checked) return; acceptConsent(document.getElementById('cs-mkt').checked); }
