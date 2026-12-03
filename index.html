@@ -2939,6 +2939,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 }
 @media (max-width:760px){ .ucl .ucl-h{grid-template-columns:14px 34px minmax(0,1fr) auto} }
 #auth-root > .auth-th{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;z-index:90}
+.pdf-cover{position:fixed;inset:0;z-index:200;display:grid;place-items:center;font:600 14px/1 var(--font)}
+.pdf-cover div{display:flex;align-items:center;gap:10px}
+.pdf-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:pdfspin .8s linear infinite;opacity:.6}
+@keyframes pdfspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -5013,7 +5017,14 @@ function reportHTML0(list){
 }
 async function renderPDF(html, fname){
   if(!window.html2canvas||!window.jspdf){ toast('⏳','A PDF-készítő még töltődik, próbáld újra.'); return; }
-  toast('🖨️','Készül a PDF…');
+  if(document.querySelector('.pdf-cover')) return;
+  // a PDF mindig ugyanígy készül: világos módban, asztali elrendezésben, a képernyő méretétől függetlenül
+  const bg=getComputedStyle(document.body).backgroundColor, cover=document.createElement('div');
+  cover.className='pdf-cover'; cover.style.background=bg; cover.innerHTML=`<div><span class="pdf-spin"></span>Készül a PDF…</div>`; cover.style.color=isDark()?'#E8EDED':'#373435';
+  document.body.appendChild(cover);
+  const prevTheme=THEME, mq=[];
+  for(const sh of document.styleSheets){ let rs; try{ rs=sh.cssRules; }catch(e){ continue; } for(const r of rs){ if(r.media&&/max-width|hover:\s*none|pointer:\s*coarse/.test(r.media.mediaText)){ mq.push([r,r.media.mediaText]); r.media.mediaText='not all'; } } }
+  THEME='light'; applyTheme();
   const host=document.getElementById('report-host'); host.innerHTML=html;
   try{
     await document.fonts.ready;
@@ -5039,7 +5050,7 @@ async function renderPDF(html, fname){
     if(dl) await dl.save({filename:name,data:pdf.output('blob')}); else pdf.save(name);
     toast('✅','PDF letöltve.');
   }catch(e){ toast(e&&e.code==='declined'?'👌':'⚠️', e&&e.code==='declined'?'Rendben, most nem töltjük le.':'A PDF most nem készült el. Próbáld újra.'); }
-  finally{ host.innerHTML=''; }
+  finally{ host.innerHTML=''; mq.forEach(([r,t])=>r.media.mediaText=t); THEME=prevTheme; applyTheme(); cover.remove(); }
 }
 function pdfChart(pts){
   const W=860,H=100,P=8,maxV=Math.max(...pts.map(p=>p.v),1), n=pts.length-1||1;
