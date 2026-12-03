@@ -2776,6 +2776,54 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .kidln{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .kidln + .kidln{margin-top:2px}
 .kidln em{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+
+/* ===== v44: mobil menü, rendezett csempékkel ===== */
+.nchev,.mfeat,.mgrp-h{display:none}
+.mgrp-b{display:contents}
+@media (max-width:760px){
+  .side{width:100vw !important;max-width:none;background:var(--bg) !important;padding:calc(12px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px)) !important;gap:10px !important;box-shadow:none !important}
+  .side-head{margin-bottom:6px}
+  .side > *{flex-shrink:0}
+  .side-head .brand{margin-bottom:0}
+  .side-x{width:42px;height:42px;border-radius:12px}
+  .side .nav-group{display:none}
+  .nchev{display:grid;place-items:center;margin-left:auto;color:var(--ink-3);flex:none}
+  .nchev svg{width:18px;height:18px;transform:rotate(-90deg)}
+  .nchev.dn svg{transform:none;transition:transform .2s}
+  .mgrp.open .nchev.dn svg{transform:rotate(180deg)}
+  .mgrp-h .nchev{border:0 !important;background:none !important;box-shadow:none !important;width:auto;height:auto;padding:0;border-radius:0}
+  /* kiemelt csempe */
+  .mfeat{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border:0;border-radius:18px;padding:12px 16px;text-align:left;font:inherit;cursor:pointer;color:#fff;background:linear-gradient(110deg,#2A3B3D 0%,#1F6F73 55%,#2E9B6C 100%);box-shadow:0 10px 24px -16px rgba(31,111,115,.9);margin-bottom:8px}
+  .mf-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+  .mf-ic svg{width:20px;height:20px;color:#fff}
+  .mf-t b{display:block;font-size:16px;font-weight:700;color:#fff}
+  .mf-t em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.78);margin-top:1px}
+  .mfeat .nchev{color:rgba(255,255,255,.8)}
+  /* menüpont csempék */
+  .side .nav-btn,.mgrp-h{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;border:0;border-radius:16px;background:var(--surface);padding:0 16px;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+  .side .nav-btn svg:first-child,.mgrp-h > svg{width:21px;height:21px;color:var(--ink-2);flex:none}
+  .side .nav-btn.active{background:var(--teal-soft);color:var(--teal-ink)}
+  .side .nav-btn.active svg:first-child{color:var(--teal-ink)}
+  .side .nav-btn .badge{position:static;margin-left:auto}
+  .side .nav-btn .badge + .nchev{margin-left:8px}
+  .side .nav-hi{display:none !important}
+  .side .nav-btn .soon,.side .nav-btn em{margin-left:auto;font-size:11px;font-weight:500;color:var(--ink-3);font-style:normal}
+  .side .nav-btn .soon + .nchev,.side .nav-btn em + .nchev{margin-left:8px}
+  /* kinek a szerződései: csukható csempe */
+  .mgrp{background:var(--surface);border-radius:16px;box-shadow:0 1px 0 var(--line);overflow:hidden}
+  .mgrp-h{box-shadow:none;background:transparent}
+  .mgrp-b{display:none;padding:0 8px 8px}
+  .mgrp.open .mgrp-b{display:grid;gap:4px}
+  .mgrp-b .nav-group{display:none}
+  .mgrp-b .nav-btn.hp{min-height:46px;background:var(--surface-3);box-shadow:none;font-size:14px;font-weight:500;border-radius:12px;padding:0 12px}
+  .mgrp-b .nav-btn.hp.active{background:var(--teal-soft)}
+  .mgrp-b .hp-n{margin-left:auto}
+  /* lábléc */
+  .side-foot{margin-top:6px;gap:10px;border-top:0;padding-top:0}
+  .side-foot .advisor-mini{border-radius:16px;min-height:62px;background:var(--surface);border:0;box-shadow:0 1px 0 var(--line)}
+  .side-foot .side-out{color:var(--ink-2)}
+  .side-foot .side-out svg{color:var(--ink-3)}
+}
 </style>
 </head>
 <body>
@@ -3280,14 +3328,15 @@ function navItems(){
 }
 const TOOLS=[{p:'calc',n:'Megtakarítás kalkulátor',i:'coins',live:true,hi:true},{p:'decl',n:'Nyilatkozatok',i:'sign'},{p:'book',n:'Időpontfoglalás',i:'calendar'}];
 function renderSide(){
-  const nav=navItems().map(it=>`<button class="nav-btn ${S.page===it.p?'active':''}" data-go="${it.p}">${svg(it.i)}${esc(it.n)}${it.badge?`<span class="badge">${it.badge}</span>`:''}</button>`).join('');
+  const nav=navItems().map(it=>`<button class="nav-btn ${S.page===it.p?'active':''}" data-go="${it.p}">${svg(it.i)}${esc(it.n)}${it.badge?`<span class="badge">${it.badge}</span>`:''}<i class="nchev">${svg('chev')}</i></button>`).join('');
   const tools=TOOLS.map(it=>it.hi?`<button class="nav-hi ${S.page===it.p?'active':''}" data-go="${it.p}"><span class="nh-ic">${svg(it.i)}</span><span class="nh-t"><b>Megtakarítás</b><em>kalkulátor · számold ki</em></span></button>`:`<button class="nav-btn ${S.page===it.p?'active':''}" data-go="${it.p}">${svg(it.i)}${esc(it.n)}${it.live?'':'<span class="soon">hamarosan</span>'}</button>`).join('');
   const hhS=curHH(), allS=hhContracts(hhS), onC=S.page==='contracts';
   const people=((S.role==='client'||onC)&&hhS.holders.length>1)?`<div class="nav-group">Kinek a szerződései?</div>
     <button class="nav-btn hp ${onC&&S.holder==='all'?'active':''}" data-sideholder="all"><span class="hp-ic">${svg('grid')}</span>Összes együtt<span class="hp-n">${allS.length}</span></button>
     ${hhS.holders.map(h=>`<button class="nav-btn hp ${onC&&S.holder===h.id?'active':''}" data-sideholder="${h.id}">${miniAv(h,22)}<span class="hp-nm">${esc(h.name)}</span><span class="hp-n">${allS.filter(c=>c.holder===h.id).length}</span></button>`).join('')}`:'';
   document.getElementById('side').innerHTML=`<div class="side-head">${brandHTML()}<button class="icon-btn side-x" data-act="menu-close" aria-label="Menü bezárása">${svg('x')}</button></div>
-    <div class="nav-group nav-first">Menü</div>${nav}${people}<div class="nav-group">Eszközök</div>${tools}
+    ${TOOLS.some(t=>t.hi)?`<button class="mfeat ${S.page==='calc'?'active':''}" data-go="calc"><span class="mf-ic">${svg('coins')}</span><span class="mf-t"><b>Megtakarítás kalkulátor</b><em>Számold ki, mennyi lehet belőle</em></span><i class="nchev">${svg('chev')}</i></button>`:''}
+    <div class="nav-group nav-first">Menü</div>${nav}${people?`<div class="mgrp ${MENU_HP?'open':''}"><button class="mgrp-h" data-act="hp-toggle" aria-expanded="${MENU_HP}">${svg('users')}<span>Kinek a szerződései?</span><i class="nchev dn">${svg('chev')}</i></button><div class="mgrp-b">${people}</div></div>`:''}<div class="nav-group">Eszközök</div>${tools}
     <div class="side-foot">
       ${S.role==='client'?`<button class="advisor-mini" data-go="advisor">${advisorAv(34)}<div><b>${esc(S.advisor.name)}</b><span>a tanácsadód</span></div></button>`:''}
       <div class="side-hist"><button data-act="undo" ${HIST.length?'':'disabled'}>${svg('arrL')}Vissza${HIST.length?`<em>${HIST.length}</em>`:''}</button><button data-act="redo" ${FUT.length?'':'disabled'}>Előre${FUT.length?`<em>${FUT.length}</em>`:''}${svg('arrR')}</button></div>
@@ -3969,7 +4018,7 @@ function pageAdvisor0(){
 }
 
 // ---------- Ügyfeleim ----------
-let CLQ='', CLSORT='name';
+let CLQ='', CLSORT='name', MENU_HP=false;
 const isOpen = k => !!(S.open||{})[k];
 const nrm = v => String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const nrmC = v => nrm(v).replace(/[\s.\-\/]/g,'');
@@ -5086,6 +5135,7 @@ document.addEventListener('click',e=>{
   if(a==='del-req'){ confirmBox('Biztosan kéred a fiókod és az itt tárolt adataid törlését? Bence felveszi veled a kapcsolatot, és utána törli őket.','Törlést kérek',()=>{ const hh=curHH(), now=Date.now(); hh.delReq={at:now}; (S.messages[hh.id] ||= []).push({from:'client',sys:1,ts:now,text:`🗑️ ${hh.name} kérte a portálfiókja és adatai törlését (${huDate(now)} ${timeHM(now)}).`}); save(); render(); toast('📨','Elküldtük a kérésed Bencének.'); }); return; }
   if(a==='menu-open'){ MENU=true; SEARCH=false; render(); return; }
   if(a==='menu-close'){ MENU=false; render(); return; }
+  if(a==='hp-toggle'){ MENU_HP=!MENU_HP; renderSide(); return; }
   if(a==='search-open'){ SEARCH=true; MENU=false; DETAIL=null; render(); return; }
   if(a==='search-close'){ SEARCH=false; render(); return; }
   if(a==='detail-close'){ DETAIL=null; render(); return; }
