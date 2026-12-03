@@ -3388,7 +3388,8 @@ function renderSide(){
       <button class="nav-btn side-out" data-act="logout">${svg('arrL')}Kijelentkezés</button>
       <div class="role-box"><p>Prototípus: kinek a szemével nézed?</p><div class="seg"><button class="${S.role==='client'?'on':''}" data-role="client">Ügyfél</button><button class="${S.role==='advisor'?'on':''}" data-role="advisor">Tanácsadó</button></div></div>
       <div style="display:flex;gap:2px;justify-content:center"><button class="linkish" data-act="export">${svg('download')}Mentés</button><button class="linkish" data-act="import">${svg('reset')}Visszatöltés</button></div>
-      <button class="linkish" data-act="reset">${svg('reset')}Mintaadatok visszaállítása</button></div>`;
+      <button class="linkish" data-act="reset">${svg('reset')}Mintaadatok visszaállítása</button>
+      <button class="linkish" data-act="try-code">${svg('lock')}Kódbevitel kipróbálása</button></div>`;
   const NI=Object.fromEntries(navItems().map(x=>[x.p,x]));
   const tb = S.role==='advisor'
     ? [NI.clients,{p:'contracts',n:'Szerződések',i:'grid'},NI.chat,{act:'search-open',n:'Keresés',i:'search'},{act:'menu-open',n:'Menü',i:'menu'}]
@@ -5174,6 +5175,7 @@ document.addEventListener('click',e=>{
   if(a==='advb-ann'){ const hh=curHH(); if(hh.annReq&&Date.now()-hh.annReq<7*864e5){ toast('👍','Már kérted, Bence hamarosan jelentkezik.'); return; } hh.annReq=Date.now(); postMsg('📅 Szia Bence! Szeretnék egy évfordulós felülvizsgálatot a szerződéseimről. Mikor lenne alkalmas?'); save(); render(); toast('📅','Kérés elküldve, Bence jelentkezik!'); return; }
   if(a==='rv-locked'){ toast('🔒','Már kérted, Bence hamarosan jelentkezik. Ha mégsem kell, írj neki egy üzenetet.'); return; }
   if(a==='fold-all'){ const hh=curHH(), cs=hhContracts(hh).filter(c=>S.holder==='all'||c.holder===S.holder); S.fold ||= {}; const open=cs.some(c=>!S.fold['c:'+c.id]); cs.forEach(c=>S.fold['c:'+c.id]=open); save(); render(); return; }
+  if(a==='try-code'){ S.auth.in=false; S.auth.lastOut=0; AUTHV='code'; MENU=false; DETAIL=null; SEARCH=false; save(); render(); return; }
   if(a==='logout'){ S.auth.in=false; S.auth.lastOut=Date.now(); AUTHV='login'; MENU=false; DETAIL=null; SEARCH=false; save(); render(); return; }
   if(a==='mkt-toggle'){ const hh=curHH(); setMarketing(!(hh.consent&&hh.consent.marketing)); return; }
   if(a==='read-fine'){ modal('Nyilatkozat és apróbetű',`<p style="margin:0 0 12px;color:var(--ink-2)">Röviden és érthetően arról, mi ez a felület, és hogyan kezeljük az adataidat.</p>${fineHTML(true)}`,`<button class="btn primary" data-close>Rendben</button>`); return; }
